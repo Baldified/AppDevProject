@@ -15,7 +15,9 @@ namespace VarCoreStudio
     public partial class SpriteCanvasUserControl : UserControl
     {
         ImageFormat format = ImageFormat.Png; //DEFAULT
+        Brush color; //DEFAULT
         Bitmap drawing;
+        Graphics g;
         string fileName;
         bool ShouldPaint { get; set; } = false;
         public SpriteCanvasUserControl()
@@ -24,6 +26,9 @@ namespace VarCoreStudio
             drawing = new Bitmap(spriteCanvasPictureBox.Width, spriteCanvasPictureBox.Height);
             spriteCanvasPictureBox.Image = drawing;
             formatComboBox.SelectedIndex = 0;
+            g = Graphics.FromImage(drawing);
+            blackColorMenuItem.Checked = true;
+            transparentBackgroundMenuItem.Checked = true;
         }
 
         private void spriteCanvasPictureBox_MouseDown(object sender, MouseEventArgs e)
@@ -40,11 +45,8 @@ namespace VarCoreStudio
         {
             if (ShouldPaint)
             {
-                using (Graphics g = Graphics.FromImage(drawing))
-                {
-                    g.FillRectangle(Brushes.Red, e.X, e.Y, 5, 5);
-                }
-
+                SelectColor();
+                g.FillRectangle(color, e.X, e.Y, 5, 5);
                 spriteCanvasPictureBox.Invalidate();
             }
         }
@@ -94,12 +96,158 @@ namespace VarCoreStudio
 
         private void clearButton_Click(object sender, EventArgs e)
         {
-            using (Graphics g = Graphics.FromImage(drawing))
+            g.Clear(Color.Transparent);
+            spriteCanvasPictureBox.Invalidate();
+        }
+
+        private void blackColorMenuItem_Click(object sender, EventArgs e)
+        {
+            ClearColor();
+            blackColorMenuItem.Checked = true;
+        }
+
+        private void whiteColorMenuItem_Click(object sender, EventArgs e)
+        {
+            ClearColor();
+            whiteColorMenuItem.Checked = true;
+        }
+
+        private void redColorMenuItem_Click(object sender, EventArgs e)
+        {
+            ClearColor();
+            redColorMenuItem.Checked = true;
+        }
+
+        private void greenColorMenuItem_Click(object sender, EventArgs e)
+        {
+            ClearColor();
+            greenColorMenuItem.Checked = true;
+        }
+
+        private void blueColorMenuItem_Click(object sender, EventArgs e)
+        {
+            ClearColor();
+            blueColorMenuItem.Checked = true;
+        }
+
+        private void purpleColorMenuItem_Click(object sender, EventArgs e)
+        {
+            ClearColor();
+            purpleColorMenuItem.Checked = true;
+        }
+
+        private void yellowColorMenuItem_Click(object sender, EventArgs e)
+        {
+            ClearColor();
+            yellowColorMenuItem.Checked = true;
+        }
+
+        private void SelectColor()
+        {
+            if (blackColorMenuItem.Checked)
+            {
+                color = Brushes.Black;
+            }
+            if (whiteBackgroundMenuItem.Checked)
+            {
+                color = Brushes.White;
+            }
+            if (redColorMenuItem.Checked)
+            {
+                color = Brushes.Red;
+            }
+            if (greenColorMenuItem.Checked)
+            {
+                color = Brushes.Green;
+            }
+            if (blueColorMenuItem.Checked)
+            {
+                color = Brushes.Blue;
+            }
+            if (purpleColorMenuItem.Checked)
+            {
+                color = Brushes.Purple;
+            }
+            if (yellowColorMenuItem.Checked)
+            {
+                color = Brushes.Yellow;
+            }
+        }
+
+        private void ClearColor()
+        {
+            blackColorMenuItem.Checked = false;
+            whiteColorMenuItem.Checked = false;
+            redColorMenuItem.Checked = false;
+            greenColorMenuItem.Checked = false;
+            blueColorMenuItem.Checked = false;
+            purpleColorMenuItem.Checked = false;
+            yellowColorMenuItem.Checked = false;
+        }
+
+        private void whiteBackgroundMenuItem_Click(object sender, EventArgs e)
+        {
+            if(BGWarning())
+            {
+                ClearBackground();
+                whiteBackgroundMenuItem.Checked = true;
+                SelectBackground();
+            }
+        }
+
+        private void blackBackgroundMenuItem_Click(object sender, EventArgs e)
+        {
+            if (BGWarning())
+            {
+                ClearBackground();
+                blackBackgroundMenuItem.Checked = true;
+                SelectBackground();
+            }
+        }
+
+        private void transparentBackgroundMenuItem_Click(object sender, EventArgs e)
+        {
+            if (BGWarning())
+            {
+                ClearBackground();
+                transparentBackgroundMenuItem.Checked = true;
+                SelectBackground();
+            }
+        }
+
+        private void SelectBackground()
+        {
+            if (whiteBackgroundMenuItem.Checked)
+            {
+                g.Clear(Color.White);
+                spriteCanvasPictureBox.Invalidate();
+            }
+            if (blackBackgroundMenuItem.Checked)
+            {
+                g.Clear(Color.Black);
+                spriteCanvasPictureBox.Invalidate();
+
+            }
+            if (transparentBackgroundMenuItem.Checked)
             {
                 g.Clear(Color.Transparent);
+                spriteCanvasPictureBox.Invalidate();
             }
+        }
 
-            spriteCanvasPictureBox.Invalidate();
+        private void ClearBackground()
+        {
+            whiteBackgroundMenuItem.Checked = false;
+            blackBackgroundMenuItem.Checked = false;
+            transparentBackgroundMenuItem.Checked = false;
+        }
+
+        private bool BGWarning()
+        {
+            DialogResult result = MessageBox.Show("This will clear anything you have drawn.", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (result == DialogResult.Yes)
+                return true;
+            return false;
         }
     }
 }

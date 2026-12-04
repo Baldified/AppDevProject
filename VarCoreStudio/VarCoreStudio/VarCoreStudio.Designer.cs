@@ -29,12 +29,12 @@
             // 
             this.spriteCanvasUserControl.Location = new System.Drawing.Point(0, 0);
             this.spriteCanvasUserControl.Name = "spriteCanvasUserControl1";
-            this.spriteCanvasUserControl.Size = new System.Drawing.Size(624, 406);
+            this.spriteCanvasUserControl.Size = new System.Drawing.Size(624, 415);
             this.spriteCanvasUserControl.TabIndex = 0;
             // 
             // VarCoreStudio
             // 
-            this.ClientSize = new System.Drawing.Size(709, 429);
+            this.ClientSize = new System.Drawing.Size(652, 454);
             this.Controls.Add(this.spriteCanvasUserControl);
             this.Name = "VarCoreStudio";
             this.ResumeLayout(false);
