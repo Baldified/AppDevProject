@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace VarCoreStudio
 {
-    public partial class Form1 : Form
+    public partial class VarCoreStudio : Form
     {
-        public Form1()
+        public VarCoreStudio()
         {
             InitializeComponent();
         }
