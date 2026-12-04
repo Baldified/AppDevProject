@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,6 +21,8 @@ namespace VarCoreStudio
         public SpriteCanvasUserControl()
         {
             InitializeComponent();
+            drawing = new Bitmap(spriteCanvasPictureBox.Width, spriteCanvasPictureBox.Height);
+            spriteCanvasPictureBox.Image = drawing;
             formatComboBox.SelectedIndex = 0;
         }
 
@@ -37,34 +40,40 @@ namespace VarCoreStudio
         {
             if (ShouldPaint)
             {
-                using (Graphics g = spriteCanvasPictureBox.CreateGraphics())
+                using (Graphics g = Graphics.FromImage(drawing))
                 {
-                    g.FillRectangle(Brushes.Black, e.X, e.Y, 5, 5);
+                    g.FillRectangle(Brushes.Red, e.X, e.Y, 5, 5);
                 }
+
+                spriteCanvasPictureBox.Invalidate();
             }
         }
 
         private void saveButton_Click(object sender, EventArgs e)
         {
-            drawing = new Bitmap(spriteCanvasPictureBox.Width, spriteCanvasPictureBox.Height);
-            spriteCanvasPictureBox.Image = drawing;
 
             if (spriteCanvasPictureBox.Image == null)
             {
                 MessageBox.Show("There is no image to save.");
                 return;
             }
-            if(fileNameTextBox == null)
+
+            if(string.IsNullOrWhiteSpace(fileNameTextBox.Text))
             {
-                MessageBox.Show("Give the sprite a name.");
+                MessageBox.Show("Give the file a name.");
                 return;
             }
+
             SaveFileDialog saveFile = new SaveFileDialog();
+
+            saveFile.Title = "Save Sprite";
+            saveFile.FileName = fileName + $".{format.ToString().ToLower()}";
 
             if (saveFile.ShowDialog() == DialogResult.OK)
             {
-                spriteCanvasPictureBox.Image.Save($"../../Sprites/{fileName}.{format.ToString().ToLower()}", format);
-                MessageBox.Show("The sprite has been saved in Sprites folder.");
+                drawing.Save(saveFile.FileName, format);
+
+                MessageBox.Show("Sprite saved successfully!");
             }
         }
 
@@ -74,12 +83,23 @@ namespace VarCoreStudio
             {
                 case 0: format = ImageFormat.Png; break;
                 case 1: format = ImageFormat.Jpeg; break;
+                case 2: format = ImageFormat.Bmp; break;
             }
         }
 
         private void fileNameTextBox_TextChanged(object sender, EventArgs e)
         {
             fileName = fileNameTextBox.Text;
+        }
+
+        private void clearButton_Click(object sender, EventArgs e)
+        {
+            using (Graphics g = Graphics.FromImage(drawing))
+            {
+                g.Clear(Color.Transparent);
+            }
+
+            spriteCanvasPictureBox.Invalidate();
         }
     }
 }
