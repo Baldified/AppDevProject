@@ -148,7 +148,7 @@ namespace VarCoreStudio
             {
                 color = Brushes.Black;
             }
-            if (whiteBackgroundMenuItem.Checked)
+            if (whiteColorMenuItem.Checked)
             {
                 color = Brushes.White;
             }

@@ -51,6 +51,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AssetLibUserControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AssetLibUserControl.Designer.cs">
+      <DependentUpon>AssetLibUserControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="SpriteCanvasUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -65,6 +71,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="AssetLibUserControl.resx">
+      <DependentUpon>AssetLibUserControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SpriteCanvasUserControl.resx">
       <DependentUpon>SpriteCanvasUserControl.cs</DependentUpon>
     </EmbeddedResource>
