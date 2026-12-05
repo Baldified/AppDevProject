@@ -9,3 +9,4 @@ E:\Semester 3\App Dev (desktop)\Project\AppDevProject\VarCoreStudio\VarCoreStudi
 E:\Semester 3\App Dev (desktop)\Project\AppDevProject\VarCoreStudio\VarCoreStudio\obj\Debug\VarCoreStudio.exe
 E:\Semester 3\App Dev (desktop)\Project\AppDevProject\VarCoreStudio\VarCoreStudio\obj\Debug\VarCoreStudio.pdb
 E:\Semester 3\App Dev (desktop)\Project\AppDevProject\VarCoreStudio\VarCoreStudio\obj\Debug\VarCoreStudio.SpriteCanvasUserControl.resources
+E:\Semester 3\App Dev (desktop)\Project\AppDevProject\VarCoreStudio\VarCoreStudio\obj\Debug\VarCoreStudio.AssetLibUserControl.resources
