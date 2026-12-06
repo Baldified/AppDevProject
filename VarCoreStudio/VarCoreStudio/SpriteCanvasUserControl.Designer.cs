@@ -84,13 +84,13 @@ namespace VarCoreStudio
             this.fileNameTextBox.Name = "fileNameTextBox";
             this.fileNameTextBox.Size = new System.Drawing.Size(148, 20);
             this.fileNameTextBox.TabIndex = 2;
-            this.fileNameTextBox.TextChanged += new System.EventHandler(this.fileNameTextBox_TextChanged);
             // 
             // formatComboBox
             // 
             this.formatComboBox.FormattingEnabled = true;
             this.formatComboBox.Items.AddRange(new object[] {
             "png",
+            "jpg",
             "jpeg",
             "bitmap"});
             this.formatComboBox.Location = new System.Drawing.Point(492, 382);
@@ -149,21 +149,21 @@ namespace VarCoreStudio
             // whiteBackgroundMenuItem
             // 
             this.whiteBackgroundMenuItem.Name = "whiteBackgroundMenuItem";
-            this.whiteBackgroundMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.whiteBackgroundMenuItem.Size = new System.Drawing.Size(136, 22);
             this.whiteBackgroundMenuItem.Text = "White";
             this.whiteBackgroundMenuItem.Click += new System.EventHandler(this.whiteBackgroundMenuItem_Click);
             // 
             // blackBackgroundMenuItem
             // 
             this.blackBackgroundMenuItem.Name = "blackBackgroundMenuItem";
-            this.blackBackgroundMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.blackBackgroundMenuItem.Size = new System.Drawing.Size(136, 22);
             this.blackBackgroundMenuItem.Text = "Black";
             this.blackBackgroundMenuItem.Click += new System.EventHandler(this.blackBackgroundMenuItem_Click);
             // 
             // transparentBackgroundMenuItem
             // 
             this.transparentBackgroundMenuItem.Name = "transparentBackgroundMenuItem";
-            this.transparentBackgroundMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.transparentBackgroundMenuItem.Size = new System.Drawing.Size(136, 22);
             this.transparentBackgroundMenuItem.Text = "&Transparent";
             this.transparentBackgroundMenuItem.Click += new System.EventHandler(this.transparentBackgroundMenuItem_Click);
             // 

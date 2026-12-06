@@ -19,7 +19,6 @@ namespace VarCoreStudio
         private Color drawingColor = Color.Black; //DEFAULT
         Bitmap drawing;
         Graphics g;
-        string fileName;
         private static readonly Size[] CanvasResolutions =
         {
             new Size(618, 327), new Size(16, 16), new Size(32, 32),
@@ -224,29 +223,53 @@ namespace VarCoreStudio
 
         private void saveButton_Click(object sender, EventArgs e)
         {
-
-            if (drawing == null)
-            {
-                MessageBox.Show("There is no image to save.");
-                return;
-            }
-
-            if(string.IsNullOrWhiteSpace(fileNameTextBox.Text))
+            if (string.IsNullOrWhiteSpace(fileNameTextBox.Text))
             {
                 MessageBox.Show("Give the file a name.");
                 return;
             }
 
-            SaveFileDialog saveFile = new SaveFileDialog();
+            string fileName = fileNameTextBox.Text.Trim();
+            var images = ImageDBCreate.GetAllImages();
+            ImageRecord existingImage = null;
 
-            saveFile.Title = "Save Sprite";
-            saveFile.FileName = fileName + $".{format.ToString().ToLower()}";
+            foreach (ImageRecord image in images)
+                if (image.ImageName.Equals(fileName, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!BGWarning("imagesave"))
+                        return;
+                    existingImage = image;
+                    break;
+                }
 
-            if (saveFile.ShowDialog() == DialogResult.OK)
+            using (SaveFileDialog saveFile = new SaveFileDialog())
             {
-                drawing.Save(saveFile.FileName, format);
+                saveFile.FileName = fileName + $".{format.ToString().ToLower()}";
 
-                MessageBox.Show("Sprite saved successfully!");
+                if (saveFile.ShowDialog() == DialogResult.OK)
+                {
+                    string folder = Path.Combine(ImageDBCreate.GetSpritesFolder(), "SavedSprites");
+                    Directory.CreateDirectory(folder);
+
+                    string destinationPath = existingImage != null 
+                        ? ImageDBCreate.GetAbsolutePath(existingImage.ImagePath)
+                        : Path.Combine(folder, Path.GetFileName(saveFile.FileName));
+
+                    drawing.Save(destinationPath, format);
+
+                    if(existingImage == null)
+                    {
+                        ImageDBCreate.AddImage(new ImageRecord
+                        {
+                            ImageName = fileName,
+                            ImagePath = Path.Combine("Sprites", "SavedSprites", Path.GetFileName(destinationPath)),
+                            ImageType = "Sprite",
+                            DateAdded = DateTime.Now.ToString("yyyy-MM-dd")
+                        });
+                    }
+
+                    MessageBox.Show("Sprite saved successfully");
+                }
             }
         }
 
@@ -256,13 +279,9 @@ namespace VarCoreStudio
             {
                 case 0: format = ImageFormat.Png; break;
                 case 1: format = ImageFormat.Jpeg; break;
-                case 2: format = ImageFormat.Bmp; break;
+                case 2: format = ImageFormat.Jpeg; break;
+                case 3: format = ImageFormat.Bmp; break;
             }
-        }
-
-        private void fileNameTextBox_TextChanged(object sender, EventArgs e)
-        {
-            fileName = fileNameTextBox.Text;
         }
 
         private void clearButton_Click(object sender, EventArgs e)
@@ -282,7 +301,7 @@ namespace VarCoreStudio
 
         private void whiteBackgroundMenuItem_Click(object sender, EventArgs e)
         {
-            if(BGWarning())
+            if(BGWarning("background"))
             {
                 ClearBackground();
                 whiteBackgroundMenuItem.Checked = true;
@@ -292,7 +311,7 @@ namespace VarCoreStudio
 
         private void blackBackgroundMenuItem_Click(object sender, EventArgs e)
         {
-            if (BGWarning())
+            if (BGWarning("background"))
             {
                 ClearBackground();
                 blackBackgroundMenuItem.Checked = true;
@@ -302,7 +321,7 @@ namespace VarCoreStudio
 
         private void transparentBackgroundMenuItem_Click(object sender, EventArgs e)
         {
-            if (BGWarning())
+            if (BGWarning("background"))
             {
                 ClearBackground();
                 transparentBackgroundMenuItem.Checked = true;
@@ -323,9 +342,13 @@ namespace VarCoreStudio
             transparentBackgroundMenuItem.Checked = false;
         }
 
-        private bool BGWarning()
+        private bool BGWarning(string type)
         {
-            DialogResult result = MessageBox.Show("This will clear anything you have drawn.", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            DialogResult result = MessageBox.Show(""); ;
+            if (type.Equals("background"))
+                result = MessageBox.Show("This will clear anything you have drawn.", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if(type.Equals("imagesave"))
+                 result = MessageBox.Show("This file name already exists. Are you sure you want to overwrite.", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (result == DialogResult.Yes)
                 return true;
             return false;

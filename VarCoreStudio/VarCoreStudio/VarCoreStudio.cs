@@ -66,7 +66,6 @@ namespace VarCoreStudio
         private void VarCoreStudio_Load(object sender, EventArgs e)
         {
             ClearPanels();
-
             homePanel.Visible = true;
         }
 
@@ -131,9 +130,9 @@ namespace VarCoreStudio
             }
 
             // User Controls Auto Resize
-            homeUserControl.Size = homePanel.ClientSize;
-            spriteCanvasUserControl.Size = spriteCanvasPanel.ClientSize;
-            assetLibUserControl.Size = assetPanel.ClientSize;
+            homeUserControl.Size = mainPanel.ClientSize;
+            spriteCanvasUserControl.Size = mainPanel.ClientSize;
+            assetLibUserControl.Size = mainPanel.ClientSize;
         }
     }
 }

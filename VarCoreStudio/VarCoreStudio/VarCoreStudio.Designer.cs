@@ -31,6 +31,7 @@ namespace VarCoreStudio
             this.docPanel = new System.Windows.Forms.Panel();
             this.converterPanel = new System.Windows.Forms.Panel();
             this.audioPanel = new System.Windows.Forms.Panel();
+            this.audioEditor1 = new AudioEditor();
             this.docButton = new System.Windows.Forms.Button();
             this.converterButton = new System.Windows.Forms.Button();
             this.audioButton = new System.Windows.Forms.Button();
@@ -39,7 +40,6 @@ namespace VarCoreStudio
             this.homeButton = new System.Windows.Forms.Button();
             this.tabPanel = new System.Windows.Forms.Panel();
             this.mainPanel = new System.Windows.Forms.Panel();
-            this.audioEditor1 = new AudioEditor();
             this.spriteCanvasPanel.SuspendLayout();
             this.homePanel.SuspendLayout();
             this.assetPanel.SuspendLayout();
@@ -123,12 +123,19 @@ namespace VarCoreStudio
             this.audioPanel.Size = new System.Drawing.Size(91, 504);
             this.audioPanel.TabIndex = 7;
             // 
+            // audioEditor1
+            // 
+            this.audioEditor1.Location = new System.Drawing.Point(0, 0);
+            this.audioEditor1.Name = "audioEditor1";
+            this.audioEditor1.Size = new System.Drawing.Size(625, 481);
+            this.audioEditor1.TabIndex = 0;
+            // 
             // docButton
             // 
             this.docButton.Location = new System.Drawing.Point(1, 228);
             this.docButton.Name = "docButton";
             this.docButton.Size = new System.Drawing.Size(88, 39);
-            this.docButton.TabIndex = 14;
+            this.docButton.TabIndex = 6;
             this.docButton.Text = "Documentation";
             this.docButton.UseVisualStyleBackColor = true;
             this.docButton.Click += new System.EventHandler(this.docButton_Click);
@@ -138,7 +145,7 @@ namespace VarCoreStudio
             this.converterButton.Location = new System.Drawing.Point(1, 183);
             this.converterButton.Name = "converterButton";
             this.converterButton.Size = new System.Drawing.Size(88, 39);
-            this.converterButton.TabIndex = 13;
+            this.converterButton.TabIndex = 5;
             this.converterButton.Text = "Sprite/Tilesheet Converter";
             this.converterButton.UseVisualStyleBackColor = true;
             this.converterButton.Click += new System.EventHandler(this.converterButton_Click);
@@ -148,7 +155,7 @@ namespace VarCoreStudio
             this.audioButton.Location = new System.Drawing.Point(1, 138);
             this.audioButton.Name = "audioButton";
             this.audioButton.Size = new System.Drawing.Size(88, 39);
-            this.audioButton.TabIndex = 12;
+            this.audioButton.TabIndex = 4;
             this.audioButton.Text = "Audio Editor";
             this.audioButton.UseVisualStyleBackColor = true;
             this.audioButton.Click += new System.EventHandler(this.audioButton_Click);
@@ -158,7 +165,7 @@ namespace VarCoreStudio
             this.assetButton.Location = new System.Drawing.Point(1, 93);
             this.assetButton.Name = "assetButton";
             this.assetButton.Size = new System.Drawing.Size(88, 39);
-            this.assetButton.TabIndex = 11;
+            this.assetButton.TabIndex = 3;
             this.assetButton.Text = "Asset Library";
             this.assetButton.UseVisualStyleBackColor = true;
             this.assetButton.Click += new System.EventHandler(this.assetButton_Click);
@@ -168,7 +175,7 @@ namespace VarCoreStudio
             this.spritesButton.Location = new System.Drawing.Point(1, 48);
             this.spritesButton.Name = "spritesButton";
             this.spritesButton.Size = new System.Drawing.Size(88, 39);
-            this.spritesButton.TabIndex = 10;
+            this.spritesButton.TabIndex = 2;
             this.spritesButton.Text = "Sprites Canvas";
             this.spritesButton.UseVisualStyleBackColor = true;
             this.spritesButton.Click += new System.EventHandler(this.spritesButton_Click);
@@ -178,7 +185,7 @@ namespace VarCoreStudio
             this.homeButton.Location = new System.Drawing.Point(0, 3);
             this.homeButton.Name = "homeButton";
             this.homeButton.Size = new System.Drawing.Size(88, 39);
-            this.homeButton.TabIndex = 18;
+            this.homeButton.TabIndex = 1;
             this.homeButton.Text = "Home";
             this.homeButton.UseVisualStyleBackColor = true;
             this.homeButton.Click += new System.EventHandler(this.homeButton_Click);
@@ -209,13 +216,6 @@ namespace VarCoreStudio
             this.mainPanel.Name = "mainPanel";
             this.mainPanel.Size = new System.Drawing.Size(644, 504);
             this.mainPanel.TabIndex = 20;
-            // 
-            // audioEditor1
-            // 
-            this.audioEditor1.Location = new System.Drawing.Point(0, 0);
-            this.audioEditor1.Name = "audioEditor1";
-            this.audioEditor1.Size = new System.Drawing.Size(625, 481);
-            this.audioEditor1.TabIndex = 0;
             // 
             // VarCoreStudio
             // 

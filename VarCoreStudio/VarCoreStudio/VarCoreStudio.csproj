@@ -88,6 +88,8 @@
     <Compile Include="HomeUserControl.Designer.cs">
       <DependentUpon>HomeUserControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="ImageDBCreate.cs" />
+    <Compile Include="ImageRecord.cs" />
     <Compile Include="SpriteCanvasUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -133,6 +135,9 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.4</Version>
+    </PackageReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

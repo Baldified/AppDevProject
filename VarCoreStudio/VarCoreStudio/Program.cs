@@ -16,6 +16,7 @@ namespace VarCoreStudio
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            ImageDBCreate.Initialize();
             Application.Run(new VarCoreStudio());
         }
     }

@@ -12,10 +12,13 @@ namespace VarCoreStudio
 {
     public partial class HomeUserControl : UserControl
     {
+        Timer dateTimer = new Timer();
         public HomeUserControl()
         {
             InitializeComponent();
-            dateLabel.Text = DateTime.Now.ToString("MMM dd, yyyy");
+            dateTimer.Interval = 1000;
+            dateTimer.Tick += timer_Tick;
+            dateTimer.Start();
             ResizeControls();
         }
 
@@ -29,19 +32,18 @@ namespace VarCoreStudio
             int w = this.ClientSize.Width;
             int h = this.ClientSize.Height;
 
-            // Date Label Auto Resize
+            // Date Label and Title Label Auto Resize
             int labelW = Math.Max(100, w / 10);
             int labelH = Math.Max(25, h / 30);
 
-            dateLabel.Size = new Size(labelW, labelH);
-
-            // Keep label inside the UserControl
-            dateLabel.Location = new Point(
-                Math.Max(0, w - dateLabel.Width - 10),
-                10
-            );
-
             dateLabel.Font = new Font("Microsoft Sans Serif", Math.Max(8, labelH / 2.5f), FontStyle.Regular);
+            titleLabel.Font = new Font("Microsoft Sans Serif", Math.Max(14, labelH / 1.5f), FontStyle.Regular);
+            welcomeLabel.Font = new Font("Microsoft Sans Serif", Math.Max(8, labelH / 2.5f), FontStyle.Regular);
+        }
+
+        private void timer_Tick(object sender, EventArgs e)
+        {
+            dateLabel.Text = DateTime.Now.ToString("MMM dd, yyyy --- hh:mm:ss");
         }
     }
 }
