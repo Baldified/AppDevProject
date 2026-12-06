@@ -51,6 +51,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <Compile Include="AudioEditor.Designer.cs">
+      <DependentUpon>AudioEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AudioEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="AssetLibUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -69,6 +76,9 @@
     <Compile Include="ColorPalette.Designer.cs">
       <DependentUpon>ColorPalette.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="AudioEditor.resx">
+      <DependentUpon>AudioEditor.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ColorPalette.resx">
       <DependentUpon>ColorPalette.cs</DependentUpon>
     </EmbeddedResource>

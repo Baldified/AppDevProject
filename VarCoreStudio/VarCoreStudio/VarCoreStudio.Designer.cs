@@ -1,4 +1,4 @@
-﻿namespace VarCoreStudio
+namespace VarCoreStudio
 {
     partial class VarCoreStudio
     {
@@ -27,6 +27,7 @@
             this.assetPanel = new System.Windows.Forms.Panel();
             this.docPanel = new System.Windows.Forms.Panel();
             this.converterPanel = new System.Windows.Forms.Panel();
+            this.audioEditor = new AudioEditor();
             this.audioPanel = new System.Windows.Forms.Panel();
             this.docButton = new System.Windows.Forms.Button();
             this.converterButton = new System.Windows.Forms.Button();
@@ -89,6 +90,9 @@
             // 
             // audioPanel
             // 
+            this.audioEditor.Name = "audioEditor";
+            this.audioEditor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.audioPanel.Controls.Add(this.audioEditor);
             this.audioPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.audioPanel.Location = new System.Drawing.Point(401, 13);
             this.audioPanel.Name = "audioPanel";
@@ -214,6 +218,7 @@
         private System.Windows.Forms.Panel assetPanel;
         private System.Windows.Forms.Panel docPanel;
         private System.Windows.Forms.Panel converterPanel;
+        private AudioEditor audioEditor;
         private System.Windows.Forms.Panel audioPanel;
         private System.Windows.Forms.Button docButton;
         private System.Windows.Forms.Button converterButton;
