@@ -82,6 +82,7 @@ namespace VarCoreStudio
         {
             using (OpenFileDialog file = new OpenFileDialog())
             {
+                file.InitialDirectory = Path.Combine(ImageDBCreate.GetSpritesFolder(), "ImportedSprites");
                 file.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
 
                 if (file.ShowDialog() == DialogResult.OK)
@@ -113,6 +114,7 @@ namespace VarCoreStudio
         {
             using (OpenFileDialog file = new OpenFileDialog())
             {
+                file.InitialDirectory = Path.Combine(ImageDBCreate.GetSpritesFolder(), "ImportedSprites");
                 file.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
                 file.Multiselect = true;
 

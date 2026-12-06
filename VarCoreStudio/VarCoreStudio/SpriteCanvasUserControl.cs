@@ -244,6 +244,7 @@ namespace VarCoreStudio
 
             using (SaveFileDialog saveFile = new SaveFileDialog())
             {
+                saveFile.InitialDirectory = Path.Combine(ImageDBCreate.GetSpritesFolder(), "SavedSprites");
                 saveFile.FileName = fileName + $".{format.ToString().ToLower()}";
 
                 if (saveFile.ShowDialog() == DialogResult.OK)
@@ -347,6 +348,41 @@ namespace VarCoreStudio
             transparentBackgroundMenuItem.Checked = false;
         }
 
+        private void removeButton_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog file = new OpenFileDialog())
+            {
+                file.InitialDirectory = Path.Combine(ImageDBCreate.GetSpritesFolder(), "SavedSprites");
+                file.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+                file.Multiselect = true;
+
+                if (file.ShowDialog() == DialogResult.OK)
+                {
+                    foreach (string sourcePath in file.FileNames)
+                    {
+                        string fileName = Path.GetFileName(sourcePath);
+                        var images = ImageDBCreate.GetAllImages();
+
+                        var existingImage = images.FirstOrDefault(image =>
+                            image.ImageName.Equals(fileName, StringComparison.OrdinalIgnoreCase)
+                            && image.ImageType == "Sprite");
+
+                        if (existingImage != null)
+                        {
+                            string imagePath = ImageDBCreate.GetAbsolutePath(existingImage.ImagePath);
+
+                            if (File.Exists(imagePath))
+                                File.Delete(imagePath);
+
+                            ImageDBCreate.RemoveImage(existingImage);
+                        }
+                    }
+
+                    MessageBox.Show("Images removed successfully.");
+                }
+            }
+        }
+
         private bool BGWarning(string type)
         {
             DialogResult result = DialogResult.No;
@@ -373,35 +409,39 @@ namespace VarCoreStudio
             menuStrip1.Width = w;
 
             // PictureBox Auto Resize
-            int canvasW = Math.Max(100, (int)(w * 0.93));
-            int canvasH = Math.Max(100, (int)(h * 0.65));
+            int canvasW = Math.Max(100, ((w / 100) * 93));
+            int canvasH = Math.Max(100, ((h / 100) * 65));
 
             spriteCanvasPictureBox.Size = new Size(canvasW, canvasH);
-
             spriteCanvasPictureBox.Location = new Point(
                 Math.Max(0, (w - canvasW) / 2),
                 menuStrip1.Bottom + 2
             );
 
             // Position of Bottom Controls
-            int bottomY = (int)(h * 0.74);
+            int bottomY = ((h / 100) * 74);
 
             // Clear Button Auto Resize
-            int buttonW = Math.Max(50, (int)(w * 0.085));
-            int buttonH = Math.Max(25, (int)(h * 0.06));
+            int buttonW = Math.Max(50, ((w / 1000) * 85));
+            int buttonH = Math.Max(25, ((h / 100) * 6));
 
             clearButton.Size = new Size(buttonW, buttonH);
-
             clearButton.Location = new Point(
-                (int)(w * 0.01),
+                (w / 100),
                 bottomY
             );
 
             // Save Button Auto Resize
             saveButton.Size = new Size(buttonW, buttonH);
-
             saveButton.Location = new Point(
-                (int)(w * 0.12),
+                ((w / 100) * 10),
+                bottomY
+            );
+
+            // Remove Button Auto Resize
+            removeButton.Size = new Size(buttonW + 15, buttonH);
+            removeButton.Location = new Point(
+                ((w / 100) * 19),
                 bottomY
             );
 
@@ -409,12 +449,12 @@ namespace VarCoreStudio
             fileNameLabel.AutoSize = true;
 
             fileNameLabel.Location = new Point(
-                (int)(w * 0.29),
+                ((w / 100) * 33),
                 bottomY + (buttonH - fileNameLabel.Height) / 2
             );
 
             // File Name TextBox
-            int textBoxW = Math.Max(70, (int)(w * 0.22));
+            int textBoxW = Math.Max(70, ((w / 100) * 22));
 
             fileNameTextBox.Width = textBoxW;
 
@@ -427,12 +467,12 @@ namespace VarCoreStudio
             formatLabel.AutoSize = true;
 
             formatLabel.Location = new Point(
-                (int)(w * 0.68),
+                ((w / 100) * 68),
                 bottomY + (buttonH - formatLabel.Height) / 2
             );
 
             // Format ComboBox
-            int comboW = Math.Max(80, (int)(w * 0.18));
+            int comboW = Math.Max(80, ((w / 100) * 18));
 
             formatComboBox.Width = comboW;
 

@@ -43,7 +43,7 @@ namespace VarCoreStudio
 
         private void timer_Tick(object sender, EventArgs e)
         {
-            dateLabel.Text = DateTime.Now.ToString("MMM dd, yyyy --- hh:mm:ss");
+            dateLabel.Text = DateTime.Now.ToString("MMM dd, yyyy --- hh:mm:ss tt");
         }
     }
 }

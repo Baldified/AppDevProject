@@ -43,6 +43,7 @@ namespace VarCoreStudio
             this.whiteBackgroundMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.blackBackgroundMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.transparentBackgroundMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.removeButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.spriteCanvasPictureBox)).BeginInit();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -61,7 +62,7 @@ namespace VarCoreStudio
             // 
             // saveButton
             // 
-            this.saveButton.Location = new System.Drawing.Point(80, 373);
+            this.saveButton.Location = new System.Drawing.Point(69, 373);
             this.saveButton.Name = "saveButton";
             this.saveButton.Size = new System.Drawing.Size(62, 36);
             this.saveButton.TabIndex = 1;
@@ -72,7 +73,7 @@ namespace VarCoreStudio
             // fileNameLabel
             // 
             this.fileNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.fileNameLabel.Location = new System.Drawing.Point(190, 383);
+            this.fileNameLabel.Location = new System.Drawing.Point(222, 383);
             this.fileNameLabel.Name = "fileNameLabel";
             this.fileNameLabel.Size = new System.Drawing.Size(74, 18);
             this.fileNameLabel.TabIndex = 0;
@@ -80,13 +81,14 @@ namespace VarCoreStudio
             // 
             // fileNameTextBox
             // 
-            this.fileNameTextBox.Location = new System.Drawing.Point(270, 382);
+            this.fileNameTextBox.Location = new System.Drawing.Point(302, 382);
             this.fileNameTextBox.Name = "fileNameTextBox";
-            this.fileNameTextBox.Size = new System.Drawing.Size(148, 20);
+            this.fileNameTextBox.Size = new System.Drawing.Size(116, 20);
             this.fileNameTextBox.TabIndex = 2;
             // 
             // formatComboBox
             // 
+            this.formatComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.formatComboBox.FormattingEnabled = true;
             this.formatComboBox.Items.AddRange(new object[] {
             "png",
@@ -167,10 +169,21 @@ namespace VarCoreStudio
             this.transparentBackgroundMenuItem.Text = "&Transparent";
             this.transparentBackgroundMenuItem.Click += new System.EventHandler(this.transparentBackgroundMenuItem_Click);
             // 
+            // removeButton
+            // 
+            this.removeButton.Location = new System.Drawing.Point(137, 373);
+            this.removeButton.Name = "removeButton";
+            this.removeButton.Size = new System.Drawing.Size(62, 36);
+            this.removeButton.TabIndex = 8;
+            this.removeButton.Text = "Remove";
+            this.removeButton.UseVisualStyleBackColor = true;
+            this.removeButton.Click += new System.EventHandler(this.removeButton_Click);
+            // 
             // SpriteCanvasUserControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.removeButton);
             this.Controls.Add(this.clearButton);
             this.Controls.Add(this.formatLabel);
             this.Controls.Add(this.formatComboBox);
@@ -204,5 +217,6 @@ namespace VarCoreStudio
         private System.Windows.Forms.ToolStripMenuItem whiteBackgroundMenuItem;
         private System.Windows.Forms.ToolStripMenuItem blackBackgroundMenuItem;
         private System.Windows.Forms.ToolStripMenuItem transparentBackgroundMenuItem;
+        private System.Windows.Forms.Button removeButton;
     }
 }
