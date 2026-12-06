@@ -70,11 +70,35 @@ namespace VarCoreStudio
             image.ImageID = images.Count == 0 ? 1 : images.Max(i => i.ImageID) + 1;
 
             images.Add(image);
+            SaveImages(images);
+        }
 
+        public static void UpdateImage(ImageRecord updatedImage)
+        {
+            var images = GetAllImages();
+            int index = images.FindIndex(image => image.ImageID == updatedImage.ImageID);
+
+            if (index != -1)
+            {
+                images[index] = updatedImage;
+                SaveImages(images);
+            }
+        }
+
+        private static void SaveImages(List<ImageRecord> images)
+        {
             ImageDB data = new ImageDB { Images = images };
             string json = JsonConvert.SerializeObject(data, Formatting.Indented);
 
             File.WriteAllText(dbPath, json);
+        }
+
+        public static void RemoveImage(ImageRecord image)
+        {
+            List<ImageRecord> images = GetAllImages();
+            images.RemoveAll(i => i.ImageID == image.ImageID);
+
+            SaveImages(images);
         }
 
         public class ImageDB

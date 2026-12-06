@@ -234,7 +234,7 @@ namespace VarCoreStudio
             ImageRecord existingImage = null;
 
             foreach (ImageRecord image in images)
-                if (image.ImageName.Equals(fileName, StringComparison.OrdinalIgnoreCase))
+                if (image.ImageName.Equals(fileName, StringComparison.OrdinalIgnoreCase) && image.ImageType == "Sprite")
                 {
                     if (!BGWarning("imagesave"))
                         return;
@@ -266,6 +266,11 @@ namespace VarCoreStudio
                             ImageType = "Sprite",
                             DateAdded = DateTime.Now.ToString("yyyy-MM-dd")
                         });
+                    }
+                    else
+                    {
+                        existingImage.DateAdded = DateTime.Now.ToString("yyyy-MM-dd");
+                        ImageDBCreate.UpdateImage(existingImage);
                     }
 
                     MessageBox.Show("Sprite saved successfully");

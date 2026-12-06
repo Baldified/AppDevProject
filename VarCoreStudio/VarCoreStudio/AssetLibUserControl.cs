@@ -8,13 +8,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace VarCoreStudio
 {   
     public partial class AssetLibUserControl : UserControl
     {
-        OpenFileDialog file;
         public AssetLibUserControl()
         {
             InitializeComponent();
@@ -22,41 +20,137 @@ namespace VarCoreStudio
             largeImageList.ImageSize = new Size(200, 200);
             largeImageList.ColorDepth = ColorDepth.Depth32Bit;
 
-            listView.View = View.LargeIcon;
-            listView.LargeImageList = largeImageList;
-
             this.SizeChanged += AssetLibUserControl_SizeChanged;
             ResizeControls();
         }
 
         private void importButton_Click(object sender, EventArgs e)
         {
-            using (file = new OpenFileDialog())
+            using (OpenFileDialog file = new OpenFileDialog())
             {
+                file.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
                 file.Multiselect = true;
+
+                if (file.ShowDialog() == DialogResult.OK)
+                {
+                    foreach (string sourcePath in file.FileNames)
+                    {
+                        string fileName = Path.GetFileName(sourcePath);
+                        var images = ImageDBCreate.GetAllImages();
+
+                        ImageRecord existingImage = images.FirstOrDefault(image =>
+                            image.ImageName.Equals(fileName, StringComparison.OrdinalIgnoreCase)
+                            && image.ImageType == "Imported");
+
+                        if (existingImage != null && !BGWarning())
+                            continue;
+
+                        string folder = Path.Combine(ImageDBCreate.GetSpritesFolder(), "ImportedSprites");
+                        Directory.CreateDirectory(folder);
+
+                        string destinationPath = existingImage != null
+                            ? ImageDBCreate.GetAbsolutePath(existingImage.ImagePath)
+                            : Path.Combine(folder, fileName);
+
+                        if (Path.GetFullPath(sourcePath).Equals(Path.GetFullPath(destinationPath), StringComparison.OrdinalIgnoreCase))
+                            continue;
+
+                        File.Copy(sourcePath, destinationPath, true);
+
+                        if(existingImage == null)
+                        {
+                            ImageDBCreate.AddImage(new ImageRecord
+                            {
+                                ImageName = fileName,
+                                ImagePath = Path.Combine("Sprites", "ImportedSprites", fileName),
+                                ImageType = "Imported",
+                                DateAdded = DateTime.Now.ToString("yyyy-MM-dd")
+                            });
+                        }
+                        else
+                        {
+                            existingImage.DateAdded = DateTime.Now.ToString("yyyy-MM-dd");
+                            ImageDBCreate.UpdateImage(existingImage);
+                        }
+                    }
+                    MessageBox.Show("Images imported successfully");
+                }
+            }
+        }
+
+        private void viewButton_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog file = new OpenFileDialog())
+            {
                 file.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
 
                 if (file.ShowDialog() == DialogResult.OK)
                 {
-                    foreach (string file in file.FileNames)
+                    try
                     {
-                        using (Image original = Image.FromFile(file))
+                        using (Image source = Image.FromFile(file.FileName))
                         {
-                            Bitmap thumbnail = new Bitmap(original, largeImageList.ImageSize = new Size(256, 256));
-                            largeImageList.Images.Add(thumbnail);
-                        }
+                            Bitmap copy = new Bitmap(source);
 
-                        int imageIndex = largeImageList.Images.Count - 1;
-                        ListViewItem item = new ListViewItem
-                        {
-                            Text = Path.GetFileName(file), ImageIndex = imageIndex
-                        };
-                        listView.Items.Clear();
-                        listView.Items.Add(item);
+                            imagePictureBox.Image?.Dispose();
+                            imagePictureBox.Image = copy;
+                        }
+                    }
+                    catch (OutOfMemoryException)
+                    {
+                        MessageBox.Show("Unable to load image. The file may be corrupted or unsupported.");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
                     }
                 }
             }
+
         }
+
+        private void removeButton_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog file = new OpenFileDialog())
+            {
+                file.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+                file.Multiselect = true;
+
+                if (file.ShowDialog() == DialogResult.OK)
+                {
+                    foreach (string sourcePath in file.FileNames)
+                    {
+                        string fileName = Path.GetFileName(sourcePath);
+                        var images = ImageDBCreate.GetAllImages();
+
+                        var existingImage = images.FirstOrDefault(image =>
+                            image.ImageName.Equals(fileName, StringComparison.OrdinalIgnoreCase)
+                            && image.ImageType == "Imported");
+
+                        if (existingImage != null)
+                        {
+                            string imagePath = ImageDBCreate.GetAbsolutePath(existingImage.ImagePath);
+
+                            if (File.Exists(imagePath))
+                                File.Delete(imagePath);
+
+                            ImageDBCreate.RemoveImage(existingImage);
+                        }
+                    }
+
+                    MessageBox.Show("Images removed successfully.");
+                }
+            }
+        }
+
+        private bool BGWarning()
+        {
+            DialogResult result = MessageBox.Show("This file name already exists. Are you sure you want to overwrite.", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if(result == DialogResult.Yes)
+                return true;
+            return false;
+        }
+
         private void AssetLibUserControl_SizeChanged(object sender, EventArgs e)
         {
             ResizeControls();
@@ -67,21 +161,36 @@ namespace VarCoreStudio
             int w = this.ClientSize.Width;
             int h = this.ClientSize.Height;
 
-            // Import Button Auto Resize
-            int buttonW = Math.Max(75, w / 8);
+            int margin = 25;
+            int buttonPanelH = Math.Max(90, h / 5);
+
+            // View Panel Auto Resize
+            int listW = Math.Max(100, w - (margin * 2));
+            int listH = Math.Max(100, h - buttonPanelH - 47);
+
+            viewPanel.Size = new Size(listW, listH);
+            viewPanel.Location = new Point(margin, margin);
+
+            // PictureBox Auto Resize
+            imagePictureBox.Location = viewPanel.DisplayRectangle.Location;
+            imagePictureBox.Size = viewPanel.DisplayRectangle.Size;
+
+            // Button Panel Auto Resize
+            buttonPanel.Size = new Size(w, buttonPanelH);
+            buttonPanel.Location = new Point(0, viewPanel.Bottom + 22);
+
+            // Buttons Auto Resize
+            int buttonW = Math.Max(75, w / 9);
             int buttonH = Math.Max(25, h / 20);
 
             importButton.Size = new Size(buttonW, buttonH);
+            importButton.Location = new Point(18, 22);
 
-            importButton.Location = new Point(5, Math.Max(0, h - buttonH - 5));
+            viewButton.Size = new Size(buttonW, buttonH);
+            viewButton.Location = new Point(importButton.Right + 28, 22);
 
-            // ListView Auto Resize
-            int listW = Math.Max(100, w - 10);
-            int listH = Math.Max(100, h - buttonH - 15);
-
-            listView.Size = new Size(listW, listH);
-
-            listView.Location = new Point(Math.Max(0, (w - listW) / 2), 5);
+            removeButton.Size = new Size(buttonW, buttonH);
+            removeButton.Location = new Point(viewButton.Right + 28, 22);
         }
     }
 }

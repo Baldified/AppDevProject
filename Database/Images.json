@@ -1,1 +1,25 @@
-{ "Images": [] }
+{
+  "Images": [
+    {
+      "ImageID": 1,
+      "ImageName": "eye",
+      "ImagePath": "Sprites\\SavedSprites\\eye.png",
+      "ImageType": "Sprite",
+      "DateAdded": "2026-12-06"
+    },
+    {
+      "ImageID": 2,
+      "ImageName": "eye.png",
+      "ImagePath": "Sprites\\ImportedSprites\\eye.png",
+      "ImageType": "Imported",
+      "DateAdded": "2026-12-06"
+    },
+    {
+      "ImageID": 6,
+      "ImageName": "math.png",
+      "ImagePath": "Sprites\\ImportedSprites\\math.png",
+      "ImageType": "Imported",
+      "DateAdded": "2026-12-06"
+    }
+  ]
+}
