@@ -1,4 +1,4 @@
-﻿namespace VarCoreStudio
+namespace VarCoreStudio
 {
     partial class SpriteCanvasUserControl
     {
@@ -13,9 +13,11 @@
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing)
             {
-                components.Dispose();
+                g?.Dispose();
+                drawing?.Dispose();
+                components?.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -37,16 +39,9 @@
             this.clearButton = new System.Windows.Forms.Button();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.colorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.blackColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.redColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.greenColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.blueColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.purpleColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.yellowColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.backgroundToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.whiteBackgroundMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.blackBackgroundMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.whiteColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.transparentBackgroundMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.spriteCanvasPictureBox)).BeginInit();
             this.menuStrip1.SuspendLayout();
@@ -136,59 +131,10 @@
             // 
             // colorToolStripMenuItem
             // 
-            this.colorToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.blackColorMenuItem,
-            this.whiteColorMenuItem,
-            this.redColorMenuItem,
-            this.greenColorMenuItem,
-            this.blueColorMenuItem,
-            this.purpleColorMenuItem,
-            this.yellowColorMenuItem});
             this.colorToolStripMenuItem.Name = "colorToolStripMenuItem";
             this.colorToolStripMenuItem.Size = new System.Drawing.Size(48, 20);
             this.colorToolStripMenuItem.Text = "&Color";
-            // 
-            // blackColorMenuItem
-            // 
-            this.blackColorMenuItem.Name = "blackColorMenuItem";
-            this.blackColorMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.blackColorMenuItem.Text = "&Black";
-            this.blackColorMenuItem.Click += new System.EventHandler(this.blackColorMenuItem_Click);
-            // 
-            // redColorMenuItem
-            // 
-            this.redColorMenuItem.Name = "redColorMenuItem";
-            this.redColorMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.redColorMenuItem.Text = "&Red";
-            this.redColorMenuItem.Click += new System.EventHandler(this.redColorMenuItem_Click);
-            // 
-            // greenColorMenuItem
-            // 
-            this.greenColorMenuItem.Name = "greenColorMenuItem";
-            this.greenColorMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.greenColorMenuItem.Text = "&Green";
-            this.greenColorMenuItem.Click += new System.EventHandler(this.greenColorMenuItem_Click);
-            // 
-            // blueColorMenuItem
-            // 
-            this.blueColorMenuItem.Name = "blueColorMenuItem";
-            this.blueColorMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.blueColorMenuItem.Text = "B&lue";
-            this.blueColorMenuItem.Click += new System.EventHandler(this.blueColorMenuItem_Click);
-            // 
-            // purpleColorMenuItem
-            // 
-            this.purpleColorMenuItem.Name = "purpleColorMenuItem";
-            this.purpleColorMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.purpleColorMenuItem.Text = "&Purple";
-            this.purpleColorMenuItem.Click += new System.EventHandler(this.purpleColorMenuItem_Click);
-            // 
-            // yellowColorMenuItem
-            // 
-            this.yellowColorMenuItem.Name = "yellowColorMenuItem";
-            this.yellowColorMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.yellowColorMenuItem.Text = "&Yellow";
-            this.yellowColorMenuItem.Click += new System.EventHandler(this.yellowColorMenuItem_Click);
+            this.colorToolStripMenuItem.Click += new System.EventHandler(this.colorToolStripMenuItem_Click);
             // 
             // backgroundToolStripMenuItem
             // 
@@ -213,13 +159,6 @@
             this.blackBackgroundMenuItem.Size = new System.Drawing.Size(180, 22);
             this.blackBackgroundMenuItem.Text = "Black";
             this.blackBackgroundMenuItem.Click += new System.EventHandler(this.blackBackgroundMenuItem_Click);
-            // 
-            // whiteColorMenuItem
-            // 
-            this.whiteColorMenuItem.Name = "whiteColorMenuItem";
-            this.whiteColorMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.whiteColorMenuItem.Text = "&White";
-            this.whiteColorMenuItem.Click += new System.EventHandler(this.whiteColorMenuItem_Click);
             // 
             // transparentBackgroundMenuItem
             // 
@@ -261,13 +200,6 @@
         private System.Windows.Forms.Button clearButton;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem colorToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem blackColorMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem redColorMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem greenColorMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem blueColorMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem purpleColorMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem yellowColorMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem whiteColorMenuItem;
         private System.Windows.Forms.ToolStripMenuItem backgroundToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem whiteBackgroundMenuItem;
         private System.Windows.Forms.ToolStripMenuItem blackBackgroundMenuItem;

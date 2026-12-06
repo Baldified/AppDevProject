@@ -57,6 +57,21 @@
     <Compile Include="AssetLibUserControl.Designer.cs">
       <DependentUpon>AssetLibUserControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="ColorPaletteForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ColorPaletteForm.Designer.cs">
+      <DependentUpon>ColorPaletteForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ColorPalette.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ColorPalette.Designer.cs">
+      <DependentUpon>ColorPalette.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ColorPalette.resx">
+      <DependentUpon>ColorPalette.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="SpriteCanvasUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>

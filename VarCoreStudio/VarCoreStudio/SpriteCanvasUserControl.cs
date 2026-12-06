@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.Drawing.Drawing2D;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -15,46 +16,167 @@ namespace VarCoreStudio
     public partial class SpriteCanvasUserControl : UserControl
     {
         ImageFormat format = ImageFormat.Png; //DEFAULT
-        Brush color; //DEFAULT
+        private Color drawingColor = Color.Black;
         Bitmap drawing;
         Graphics g;
         string fileName;
-        bool ShouldPaint { get; set; } = false;
+        private static readonly Size[] CanvasResolutions =
+        {
+            new Size(618, 327), new Size(16, 16), new Size(32, 32),
+            new Size(64, 64), new Size(128, 128), new Size(256, 256)
+        };
+        private static readonly int[] BrushSizes = { 1, 2, 3, 5, 8, 16 };
+        private int brushSize = 5;
+        private MouseButtons strokeButton;
+        private Point lastPixel;
+
         public SpriteCanvasUserControl()
         {
             InitializeComponent();
-            drawing = new Bitmap(spriteCanvasPictureBox.Width, spriteCanvasPictureBox.Height);
-            spriteCanvasPictureBox.Image = drawing;
+            SetResolution(CanvasResolutions[0]);
             formatComboBox.SelectedIndex = 0;
-            g = Graphics.FromImage(drawing);
-            blackColorMenuItem.Checked = true;
             transparentBackgroundMenuItem.Checked = true;
+            spriteCanvasPictureBox.Cursor = Cursors.Cross;
+            spriteCanvasPictureBox.Paint += PaintPreview;
+            spriteCanvasPictureBox.MouseCaptureChanged += (sender, e) => strokeButton = MouseButtons.None;
+
+            InitializeToolMenus();
+        }
+
+        private void InitializeToolMenus()
+        {
+            var settings = new ToolStripMenuItem("&Settings");
+            menuStrip1.Items.Add(settings);
+            var resolutionMenu = new ToolStripMenuItem("Canvas resolution");
+            settings.DropDownItems.Add(resolutionMenu);
+            foreach (Size size in CanvasResolutions)
+                AddChoice(resolutionMenu, $"{size.Width} × {size.Height}", size == drawing.Size,
+                    () => SetResolution(size));
+
+            var brushMenu = new ToolStripMenuItem("&Brush");
+            menuStrip1.Items.Add(brushMenu);
+            foreach (int size in BrushSizes)
+                AddChoice(brushMenu, $"{size} px", size == brushSize, () => brushSize = size);
+        }
+
+        private static void AddChoice(ToolStripMenuItem menu, string label, bool selected, Action select)
+        {
+            var item = new ToolStripMenuItem(label) { Checked = selected };
+            menu.DropDownItems.Add(item);
+            item.Click += (sender, e) =>
+            {
+                if (item.Checked) return;
+                select();
+                foreach (ToolStripMenuItem choice in menu.DropDownItems)
+                    choice.Checked = choice == item;
+            };
+        }
+
+        private void SetResolution(Size size)
+        {
+            var resized = new Bitmap(size.Width, size.Height);
+            var graphics = Graphics.FromImage(resized);
+            graphics.CompositingMode = CompositingMode.SourceCopy;
+            if (drawing != null)
+            {
+                DrawScaledSprite(graphics, new Rectangle(Point.Empty, size));
+                g.Dispose();
+                drawing.Dispose();
+            }
+            drawing = resized;
+            g = graphics;
+            spriteCanvasPictureBox.Invalidate();
+        }
+
+        private Rectangle PreviewBounds()
+        {
+            Size area = spriteCanvasPictureBox.ClientSize;
+            double scale = Math.Min((double)area.Width / drawing.Width, (double)area.Height / drawing.Height);
+            int width = Math.Max(1, (int)Math.Round(drawing.Width * scale));
+            int height = Math.Max(1, (int)Math.Round(drawing.Height * scale));
+            return new Rectangle((area.Width - width) / 2, (area.Height - height) / 2, width, height);
+        }
+
+        private void PaintPreview(object sender, PaintEventArgs e)
+        {
+            Rectangle bounds = PreviewBounds();
+            e.Graphics.Clear(SystemColors.ControlDark);
+            e.Graphics.FillRectangle(SystemBrushes.Window, bounds);
+            DrawScaledSprite(e.Graphics, bounds);
+        }
+
+        private void DrawScaledSprite(Graphics graphics, Rectangle bounds)
+        {
+            graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
+            graphics.PixelOffsetMode = PixelOffsetMode.Half;
+            graphics.DrawImage(drawing, bounds, 0, 0, drawing.Width, drawing.Height, GraphicsUnit.Pixel);
+        }
+
+        private Point ToPixel(Point point, Rectangle bounds)
+        {
+            return new Point((int)Math.Floor((point.X - bounds.X) * (double)drawing.Width / bounds.Width),
+                (int)Math.Floor((point.Y - bounds.Y) * (double)drawing.Height / bounds.Height));
         }
 
         private void spriteCanvasPictureBox_MouseDown(object sender, MouseEventArgs e)
         {
-            ShouldPaint = true;
+            if (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right) return;
+            Rectangle bounds = PreviewBounds();
+            if (!bounds.Contains(e.Location)) return;
+            spriteCanvasPictureBox.Capture = true;
+            strokeButton = e.Button;
+            lastPixel = ToPixel(e.Location, bounds);
+            DrawStroke(lastPixel);
         }
 
         private void spriteCanvasPictureBox_MouseUp(object sender, MouseEventArgs e)
         {
-            ShouldPaint = false;
+            if (e.Button != strokeButton) return;
+            DrawStroke(ToPixel(e.Location, PreviewBounds()));
+            strokeButton = MouseButtons.None;
+            spriteCanvasPictureBox.Capture = false;
         }
 
         private void spriteCanvasPictureBox_MouseMove(object sender, MouseEventArgs e)
         {
-            if (ShouldPaint)
+            if (strokeButton != MouseButtons.None)
+                DrawStroke(ToPixel(e.Location, PreviewBounds()));
+        }
+
+        private Color BackgroundColor
+        {
+            get
             {
-                SelectColor();
-                g.FillRectangle(color, e.X, e.Y, 5, 5);
-                spriteCanvasPictureBox.Invalidate();
+                if (whiteBackgroundMenuItem.Checked) return Color.White;
+                if (blackBackgroundMenuItem.Checked) return Color.Black;
+                return Color.Transparent;
             }
+        }
+
+        private void DrawStroke(Point pixel)
+        {
+            Color ink = strokeButton == MouseButtons.Right ? BackgroundColor : drawingColor;
+            int dx = pixel.X - lastPixel.X;
+            int dy = pixel.Y - lastPixel.Y;
+            int steps = Math.Max(Math.Abs(dx), Math.Abs(dy));
+            using (var brush = new SolidBrush(ink))
+            {
+                for (int i = 0; i <= steps; i++)
+                {
+                    double fraction = steps == 0 ? 0 : (double)i / steps;
+                    int x = lastPixel.X + (int)Math.Round(dx * fraction);
+                    int y = lastPixel.Y + (int)Math.Round(dy * fraction);
+                    g.FillRectangle(brush, x - brushSize / 2, y - brushSize / 2, brushSize, brushSize);
+                }
+            }
+            lastPixel = pixel;
+            spriteCanvasPictureBox.Invalidate();
         }
 
         private void saveButton_Click(object sender, EventArgs e)
         {
 
-            if (spriteCanvasPictureBox.Image == null)
+            if (drawing == null)
             {
                 MessageBox.Show("There is no image to save.");
                 return;
@@ -96,93 +218,17 @@ namespace VarCoreStudio
 
         private void clearButton_Click(object sender, EventArgs e)
         {
-            g.Clear(Color.Transparent);
+            g.Clear(BackgroundColor);
             spriteCanvasPictureBox.Invalidate();
         }
 
-        private void blackColorMenuItem_Click(object sender, EventArgs e)
+        private void colorToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ClearColor();
-            blackColorMenuItem.Checked = true;
-        }
-
-        private void whiteColorMenuItem_Click(object sender, EventArgs e)
-        {
-            ClearColor();
-            whiteColorMenuItem.Checked = true;
-        }
-
-        private void redColorMenuItem_Click(object sender, EventArgs e)
-        {
-            ClearColor();
-            redColorMenuItem.Checked = true;
-        }
-
-        private void greenColorMenuItem_Click(object sender, EventArgs e)
-        {
-            ClearColor();
-            greenColorMenuItem.Checked = true;
-        }
-
-        private void blueColorMenuItem_Click(object sender, EventArgs e)
-        {
-            ClearColor();
-            blueColorMenuItem.Checked = true;
-        }
-
-        private void purpleColorMenuItem_Click(object sender, EventArgs e)
-        {
-            ClearColor();
-            purpleColorMenuItem.Checked = true;
-        }
-
-        private void yellowColorMenuItem_Click(object sender, EventArgs e)
-        {
-            ClearColor();
-            yellowColorMenuItem.Checked = true;
-        }
-
-        private void SelectColor()
-        {
-            if (blackColorMenuItem.Checked)
+            using (var dialog = new ColorPaletteForm(drawingColor))
             {
-                color = Brushes.Black;
+                if (dialog.ShowDialog(FindForm()) == DialogResult.OK)
+                    drawingColor = dialog.SelectedColor;
             }
-            if (whiteColorMenuItem.Checked)
-            {
-                color = Brushes.White;
-            }
-            if (redColorMenuItem.Checked)
-            {
-                color = Brushes.Red;
-            }
-            if (greenColorMenuItem.Checked)
-            {
-                color = Brushes.Green;
-            }
-            if (blueColorMenuItem.Checked)
-            {
-                color = Brushes.Blue;
-            }
-            if (purpleColorMenuItem.Checked)
-            {
-                color = Brushes.Purple;
-            }
-            if (yellowColorMenuItem.Checked)
-            {
-                color = Brushes.Yellow;
-            }
-        }
-
-        private void ClearColor()
-        {
-            blackColorMenuItem.Checked = false;
-            whiteColorMenuItem.Checked = false;
-            redColorMenuItem.Checked = false;
-            greenColorMenuItem.Checked = false;
-            blueColorMenuItem.Checked = false;
-            purpleColorMenuItem.Checked = false;
-            yellowColorMenuItem.Checked = false;
         }
 
         private void whiteBackgroundMenuItem_Click(object sender, EventArgs e)
@@ -217,22 +263,8 @@ namespace VarCoreStudio
 
         private void SelectBackground()
         {
-            if (whiteBackgroundMenuItem.Checked)
-            {
-                g.Clear(Color.White);
-                spriteCanvasPictureBox.Invalidate();
-            }
-            if (blackBackgroundMenuItem.Checked)
-            {
-                g.Clear(Color.Black);
-                spriteCanvasPictureBox.Invalidate();
-
-            }
-            if (transparentBackgroundMenuItem.Checked)
-            {
-                g.Clear(Color.Transparent);
-                spriteCanvasPictureBox.Invalidate();
-            }
+            g.Clear(BackgroundColor);
+            spriteCanvasPictureBox.Invalidate();
         }
 
         private void ClearBackground()
