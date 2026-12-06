@@ -15,11 +15,12 @@ namespace VarCoreStudio
         public VarCoreStudio()
         {
             InitializeComponent();
-            ClearPanels();
+
 
         }
         private void ClearPanels()
         {
+            homePanel.Visible = false;
             spriteCanvasPanel.Visible = false;
             assetPanel.Visible = false;
             audioPanel.Visible = false;
@@ -27,10 +28,16 @@ namespace VarCoreStudio
             docPanel.Visible = false;
         }
 
+        private void homeButton_Click(object sender, EventArgs e)
+        {
+            ClearPanels();
+            homePanel.Size = new Size(625, 481);
+            homePanel.Visible = true;
+        }
+
         private void spritesButton_Click(object sender, EventArgs e)
         {
             ClearPanels();
-            spriteCanvasPanel.Size = new Size(625, 481);
             spriteCanvasPanel.Visible = true;
         }
 
@@ -60,6 +67,26 @@ namespace VarCoreStudio
             ClearPanels();
             docPanel.Size = new Size(625, 481);
             docPanel.Visible = true;
+        }
+
+        private void VarCoreStudio_Load(object sender, EventArgs e)
+        {
+            ClearPanels();
+            homePanel.Location = new Point(98, 13);
+            spriteCanvasPanel.Location = new Point(98, 13);
+            assetPanel.Location = new Point(98, 13);
+            audioPanel.Location = new Point(98, 13);
+            converterPanel.Location = new Point(98, 13);
+            docPanel.Location = new Point(98, 13);
+
+            homePanel.Size = new Size(625, 481);
+            spriteCanvasPanel.Size = new Size(625, 481);
+            assetPanel.Size = new Size(625, 481);
+            audioPanel.Size = new Size(625, 481);
+            converterPanel.Size = new Size(625, 481);
+            docPanel.Size = new Size(625, 481);
+            
+            homePanel.Visible = true;
         }
     }
 }
