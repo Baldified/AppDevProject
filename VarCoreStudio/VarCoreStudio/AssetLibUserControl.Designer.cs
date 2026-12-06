@@ -36,7 +36,7 @@
             // 
             // importButton
             // 
-            this.importButton.Location = new System.Drawing.Point(46, 422);
+            this.importButton.Location = new System.Drawing.Point(3, 419);
             this.importButton.Name = "importButton";
             this.importButton.Size = new System.Drawing.Size(75, 23);
             this.importButton.TabIndex = 0;
@@ -47,9 +47,9 @@
             // listView
             // 
             this.listView.HideSelection = false;
-            this.listView.Location = new System.Drawing.Point(46, 15);
+            this.listView.Location = new System.Drawing.Point(3, 3);
             this.listView.Name = "listView";
-            this.listView.Size = new System.Drawing.Size(400, 400);
+            this.listView.Size = new System.Drawing.Size(571, 410);
             this.listView.TabIndex = 1;
             this.listView.UseCompatibleStateImageBehavior = false;
             // 
