@@ -47,6 +47,12 @@ namespace VarCoreStudio
             spriteCanvasPictureBox.MouseCaptureChanged += (sender, e) => strokeButton = MouseButtons.None;
 
             InitializeToolMenus();
+
+            fileNameLabel.AutoSize = false;
+            formatLabel.AutoSize = false;
+
+            this.SizeChanged += SpriteCanvasUserControl_SizeChanged;
+            ResizeControls();
         }
 
         private void InitializeToolMenus()
@@ -323,6 +329,89 @@ namespace VarCoreStudio
             if (result == DialogResult.Yes)
                 return true;
             return false;
+        }
+        private void SpriteCanvasUserControl_SizeChanged(object sender, EventArgs e)
+        {
+            ResizeControls();
+        }
+
+        private void ResizeControls()
+        {
+            int w = this.ClientSize.Width;
+            int h = this.ClientSize.Height;
+
+            // MenuStrip Auto Resize
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Width = w;
+
+            // PictureBox Auto Resize
+            int canvasW = Math.Max(100, (int)(w * 0.93));
+            int canvasH = Math.Max(100, (int)(h * 0.65));
+
+            spriteCanvasPictureBox.Size = new Size(canvasW, canvasH);
+
+            spriteCanvasPictureBox.Location = new Point(
+                Math.Max(0, (w - canvasW) / 2),
+                menuStrip1.Bottom + 2
+            );
+
+            // Position of Bottom Controls
+            int bottomY = (int)(h * 0.74);
+
+            // Clear Button Auto Resize
+            int buttonW = Math.Max(50, (int)(w * 0.085));
+            int buttonH = Math.Max(25, (int)(h * 0.06));
+
+            clearButton.Size = new Size(buttonW, buttonH);
+
+            clearButton.Location = new Point(
+                (int)(w * 0.01),
+                bottomY
+            );
+
+            // Save Button Auto Resize
+            saveButton.Size = new Size(buttonW, buttonH);
+
+            saveButton.Location = new Point(
+                (int)(w * 0.12),
+                bottomY
+            );
+
+            // File Name Label
+            fileNameLabel.AutoSize = true;
+
+            fileNameLabel.Location = new Point(
+                (int)(w * 0.29),
+                bottomY + (buttonH - fileNameLabel.Height) / 2
+            );
+
+            // File Name TextBox
+            int textBoxW = Math.Max(70, (int)(w * 0.22));
+
+            fileNameTextBox.Width = textBoxW;
+
+            fileNameTextBox.Location = new Point(
+                fileNameLabel.Right + 5,
+                fileNameLabel.Top + (fileNameLabel.Height - fileNameTextBox.Height) / 2
+            );
+
+            // Format Label
+            formatLabel.AutoSize = true;
+
+            formatLabel.Location = new Point(
+                (int)(w * 0.68),
+                bottomY + (buttonH - formatLabel.Height) / 2
+            );
+
+            // Format ComboBox
+            int comboW = Math.Max(80, (int)(w * 0.18));
+
+            formatComboBox.Width = comboW;
+
+            formatComboBox.Location = new Point(
+                formatLabel.Right + 5,
+                formatLabel.Top + (formatLabel.Height - formatComboBox.Height) / 2
+            );
         }
     }
 }

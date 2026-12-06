@@ -20,7 +20,7 @@
             base.Dispose(disposing);
         }
 
-        #region Component Designer generated code
+        #region
 
         /// <summary> 
         /// Required method for Designer support - do not modify 
@@ -33,21 +33,23 @@
             // 
             // dateLabel
             // 
-            this.dateLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dateLabel.Location = new System.Drawing.Point(205, 167);
+            this.dateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateLabel.Location = new System.Drawing.Point(486, 13);
             this.dateLabel.Name = "dateLabel";
-            this.dateLabel.Size = new System.Drawing.Size(186, 26);
+            this.dateLabel.Size = new System.Drawing.Size(150, 26);
             this.dateLabel.TabIndex = 0;
-            this.dateLabel.Text = "jkhjjjkjh";
+            this.dateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // HomeUserControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.Controls.Add(this.dateLabel);
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "HomeUserControl";
-            this.Size = new System.Drawing.Size(652, 505);
-            this.Load += new System.EventHandler(this.HomeUserControl_Load);
+            this.Size = new System.Drawing.Size(650, 503);
+            this.SizeChanged += new System.EventHandler(this.HomeUserControl_SizeChanged);
             this.ResumeLayout(false);
 
         }
