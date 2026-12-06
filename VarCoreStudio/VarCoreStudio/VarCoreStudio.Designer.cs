@@ -23,11 +23,8 @@
         private void InitializeComponent()
         {
             this.spriteCanvasPanel = new System.Windows.Forms.Panel();
-            this.spriteCanvasUserControl = new SpriteCanvasUserControl();
             this.homePanel = new System.Windows.Forms.Panel();
-            this.homeUserControl = new HomeUserControl();
             this.assetPanel = new System.Windows.Forms.Panel();
-            this.assetLibUserControl = new AssetLibUserControl();
             this.docPanel = new System.Windows.Forms.Panel();
             this.converterPanel = new System.Windows.Forms.Panel();
             this.audioPanel = new System.Windows.Forms.Panel();
@@ -37,9 +34,14 @@
             this.assetButton = new System.Windows.Forms.Button();
             this.spritesButton = new System.Windows.Forms.Button();
             this.homeButton = new System.Windows.Forms.Button();
+            this.TabPanel = new System.Windows.Forms.Panel();
+            this.homeUserControl = new HomeUserControl();
+            this.spriteCanvasUserControl = new SpriteCanvasUserControl();
+            this.assetLibUserControl = new AssetLibUserControl();
             this.spriteCanvasPanel.SuspendLayout();
             this.homePanel.SuspendLayout();
             this.assetPanel.SuspendLayout();
+            this.TabPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // spriteCanvasPanel
@@ -51,13 +53,6 @@
             this.spriteCanvasPanel.Size = new System.Drawing.Size(113, 480);
             this.spriteCanvasPanel.TabIndex = 17;
             // 
-            // spriteCanvasUserControl
-            // 
-            this.spriteCanvasUserControl.Location = new System.Drawing.Point(0, 0);
-            this.spriteCanvasUserControl.Name = "spriteCanvasUserControl";
-            this.spriteCanvasUserControl.Size = new System.Drawing.Size(624, 415);
-            this.spriteCanvasUserControl.TabIndex = 19;
-            // 
             // homePanel
             // 
             this.homePanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -67,13 +62,6 @@
             this.homePanel.Size = new System.Drawing.Size(61, 480);
             this.homePanel.TabIndex = 18;
             // 
-            // homeUserControl
-            // 
-            this.homeUserControl.Location = new System.Drawing.Point(-1, -1);
-            this.homeUserControl.Name = "homeUserControl";
-            this.homeUserControl.Size = new System.Drawing.Size(626, 481);
-            this.homeUserControl.TabIndex = 0;
-            // 
             // assetPanel
             // 
             this.assetPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -82,13 +70,6 @@
             this.assetPanel.Name = "assetPanel";
             this.assetPanel.Size = new System.Drawing.Size(112, 481);
             this.assetPanel.TabIndex = 16;
-            // 
-            // assetLibUserControl
-            // 
-            this.assetLibUserControl.Location = new System.Drawing.Point(0, 0);
-            this.assetLibUserControl.Name = "assetLibUserControl";
-            this.assetLibUserControl.Size = new System.Drawing.Size(652, 505);
-            this.assetLibUserControl.TabIndex = 0;
             // 
             // docPanel
             // 
@@ -116,9 +97,9 @@
             // 
             // docButton
             // 
-            this.docButton.Location = new System.Drawing.Point(3, 237);
+            this.docButton.Location = new System.Drawing.Point(1, 228);
             this.docButton.Name = "docButton";
-            this.docButton.Size = new System.Drawing.Size(90, 39);
+            this.docButton.Size = new System.Drawing.Size(88, 39);
             this.docButton.TabIndex = 14;
             this.docButton.Text = "Documentation";
             this.docButton.UseVisualStyleBackColor = true;
@@ -126,9 +107,9 @@
             // 
             // converterButton
             // 
-            this.converterButton.Location = new System.Drawing.Point(3, 192);
+            this.converterButton.Location = new System.Drawing.Point(1, 183);
             this.converterButton.Name = "converterButton";
-            this.converterButton.Size = new System.Drawing.Size(90, 39);
+            this.converterButton.Size = new System.Drawing.Size(88, 39);
             this.converterButton.TabIndex = 13;
             this.converterButton.Text = "Sprite/Tilesheet Converter";
             this.converterButton.UseVisualStyleBackColor = true;
@@ -136,9 +117,9 @@
             // 
             // audioButton
             // 
-            this.audioButton.Location = new System.Drawing.Point(3, 147);
+            this.audioButton.Location = new System.Drawing.Point(1, 138);
             this.audioButton.Name = "audioButton";
-            this.audioButton.Size = new System.Drawing.Size(90, 39);
+            this.audioButton.Size = new System.Drawing.Size(88, 39);
             this.audioButton.TabIndex = 12;
             this.audioButton.Text = "Audio Editor";
             this.audioButton.UseVisualStyleBackColor = true;
@@ -146,9 +127,9 @@
             // 
             // assetButton
             // 
-            this.assetButton.Location = new System.Drawing.Point(3, 102);
+            this.assetButton.Location = new System.Drawing.Point(1, 93);
             this.assetButton.Name = "assetButton";
-            this.assetButton.Size = new System.Drawing.Size(90, 39);
+            this.assetButton.Size = new System.Drawing.Size(88, 39);
             this.assetButton.TabIndex = 11;
             this.assetButton.Text = "Asset Library";
             this.assetButton.UseVisualStyleBackColor = true;
@@ -156,9 +137,9 @@
             // 
             // spritesButton
             // 
-            this.spritesButton.Location = new System.Drawing.Point(3, 57);
+            this.spritesButton.Location = new System.Drawing.Point(1, 48);
             this.spritesButton.Name = "spritesButton";
-            this.spritesButton.Size = new System.Drawing.Size(90, 39);
+            this.spritesButton.Size = new System.Drawing.Size(88, 39);
             this.spritesButton.TabIndex = 10;
             this.spritesButton.Text = "Sprites Canvas";
             this.spritesButton.UseVisualStyleBackColor = true;
@@ -166,34 +147,65 @@
             // 
             // homeButton
             // 
-            this.homeButton.Location = new System.Drawing.Point(2, 12);
+            this.homeButton.Location = new System.Drawing.Point(0, 3);
             this.homeButton.Name = "homeButton";
-            this.homeButton.Size = new System.Drawing.Size(90, 39);
+            this.homeButton.Size = new System.Drawing.Size(88, 39);
             this.homeButton.TabIndex = 18;
             this.homeButton.Text = "Home";
             this.homeButton.UseVisualStyleBackColor = true;
             this.homeButton.Click += new System.EventHandler(this.homeButton_Click);
             // 
+            // TabPanel
+            // 
+            this.TabPanel.AutoScroll = true;
+            this.TabPanel.Controls.Add(this.homeButton);
+            this.TabPanel.Controls.Add(this.spritesButton);
+            this.TabPanel.Controls.Add(this.assetButton);
+            this.TabPanel.Controls.Add(this.audioButton);
+            this.TabPanel.Controls.Add(this.converterButton);
+            this.TabPanel.Controls.Add(this.docButton);
+            this.TabPanel.Location = new System.Drawing.Point(3, 12);
+            this.TabPanel.Name = "TabPanel";
+            this.TabPanel.Size = new System.Drawing.Size(90, 482);
+            this.TabPanel.TabIndex = 19;
+            // 
+            // homeUserControl
+            // 
+            this.homeUserControl.Location = new System.Drawing.Point(-1, -1);
+            this.homeUserControl.Name = "homeUserControl";
+            this.homeUserControl.Size = new System.Drawing.Size(626, 481);
+            this.homeUserControl.TabIndex = 0;
+            // 
+            // spriteCanvasUserControl
+            // 
+            this.spriteCanvasUserControl.Location = new System.Drawing.Point(0, 0);
+            this.spriteCanvasUserControl.Name = "spriteCanvasUserControl";
+            this.spriteCanvasUserControl.Size = new System.Drawing.Size(624, 415);
+            this.spriteCanvasUserControl.TabIndex = 19;
+            // 
+            // assetLibUserControl
+            // 
+            this.assetLibUserControl.Location = new System.Drawing.Point(0, 0);
+            this.assetLibUserControl.Name = "assetLibUserControl";
+            this.assetLibUserControl.Size = new System.Drawing.Size(652, 505);
+            this.assetLibUserControl.TabIndex = 0;
+            // 
             // VarCoreStudio
             // 
             this.ClientSize = new System.Drawing.Size(736, 505);
+            this.Controls.Add(this.TabPanel);
             this.Controls.Add(this.audioPanel);
             this.Controls.Add(this.homePanel);
             this.Controls.Add(this.converterPanel);
-            this.Controls.Add(this.homeButton);
             this.Controls.Add(this.spriteCanvasPanel);
             this.Controls.Add(this.assetPanel);
             this.Controls.Add(this.docPanel);
-            this.Controls.Add(this.docButton);
-            this.Controls.Add(this.converterButton);
-            this.Controls.Add(this.audioButton);
-            this.Controls.Add(this.assetButton);
-            this.Controls.Add(this.spritesButton);
             this.Name = "VarCoreStudio";
             this.Load += new System.EventHandler(this.VarCoreStudio_Load);
             this.spriteCanvasPanel.ResumeLayout(false);
             this.homePanel.ResumeLayout(false);
             this.assetPanel.ResumeLayout(false);
+            this.TabPanel.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -213,6 +225,7 @@
         private SpriteCanvasUserControl spriteCanvasUserControl;
         private HomeUserControl homeUserControl;
         private AssetLibUserControl assetLibUserControl;
+        private System.Windows.Forms.Panel TabPanel;
     }
 }
 
