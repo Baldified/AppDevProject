@@ -27,11 +27,17 @@ namespace VarCoreStudio
         };
         private static readonly int[] BrushSizes = { 1, 2, 3, 5, 8, 16 };
         private int brushSize = 5;
+        private readonly ToolStripMenuItem bucketFill = new ToolStripMenuItem("Bucket Fill")
+        {
+            CheckOnClick = true,
+            ShortcutKeys = Keys.Alt | Keys.B
+        };
         private MouseButtons strokeButton;
         private Point lastPixel;
 
         public SpriteCanvasUserControl()
         {
+
             InitializeComponent();
             SetResolution(CanvasResolutions[0]);
             formatComboBox.SelectedIndex = 0;
@@ -53,10 +59,13 @@ namespace VarCoreStudio
                 AddChoice(resolutionMenu, $"{size.Width} × {size.Height}", size == drawing.Size,
                     () => SetResolution(size));
 
-            var brushMenu = new ToolStripMenuItem("&Brush");
+            var brushMenu = new ToolStripMenuItem("Brush");
             menuStrip1.Items.Add(brushMenu);
+            brushMenu.DropDownItems.Add(bucketFill);
+            var sizeMenu = new ToolStripMenuItem("Size");
+            brushMenu.DropDownItems.Add(sizeMenu);
             foreach (int size in BrushSizes)
-                AddChoice(brushMenu, $"{size} px", size == brushSize, () => brushSize = size);
+                AddChoice(sizeMenu, $"{size} px", size == brushSize, () => brushSize = size);
         }
 
         private static void AddChoice(ToolStripMenuItem menu, string label, bool selected, Action select)
@@ -123,9 +132,15 @@ namespace VarCoreStudio
             if (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right) return;
             Rectangle bounds = PreviewBounds();
             if (!bounds.Contains(e.Location)) return;
+            Point pixel = ToPixel(e.Location, bounds);
+            if (bucketFill.Checked && e.Button == MouseButtons.Left)
+            {
+                FillRegion(pixel);
+                return;
+            }
             spriteCanvasPictureBox.Capture = true;
             strokeButton = e.Button;
-            lastPixel = ToPixel(e.Location, bounds);
+            lastPixel = pixel;
             DrawStroke(lastPixel);
         }
 
@@ -150,6 +165,34 @@ namespace VarCoreStudio
                 if (whiteBackgroundMenuItem.Checked) return Color.White;
                 if (blackBackgroundMenuItem.Checked) return Color.Black;
                 return Color.Transparent;
+            }
+        }
+
+        private void FillRegion(Point start)
+        {
+            Color target = drawing.GetPixel(start.X, start.Y);
+            if (target.ToArgb() == drawingColor.ToArgb()) return;
+
+            var pending = new Queue<Point>();
+            FillPixel(start.X, start.Y);
+            while (pending.Count > 0)
+            {
+                Point point = pending.Dequeue();
+                FillPixel(point.X - 1, point.Y);
+                FillPixel(point.X + 1, point.Y);
+                FillPixel(point.X, point.Y - 1);
+                FillPixel(point.X, point.Y + 1);
+            }
+            spriteCanvasPictureBox.Invalidate();
+
+            void FillPixel(int x, int y)
+            {
+                if (x < 0 || y < 0 || x >= drawing.Width || y >= drawing.Height) return;
+                Color pixel = drawing.GetPixel(x, y);
+                if (pixel.ToArgb() != target.ToArgb() && !(pixel.A == 0 && target.A == 0)) return;
+
+                drawing.SetPixel(x, y, drawingColor);
+                pending.Enqueue(new Point(x, y));
             }
         }
 
