@@ -23,7 +23,9 @@
         private void InitializeComponent()
         {
             this.spriteCanvasPanel = new System.Windows.Forms.Panel();
+            this.spriteCanvasUserControl = new SpriteCanvasUserControl();
             this.assetPanel = new System.Windows.Forms.Panel();
+            this.assetLibUserControl = new AssetLibUserControl();
             this.docPanel = new System.Windows.Forms.Panel();
             this.converterPanel = new System.Windows.Forms.Panel();
             this.audioPanel = new System.Windows.Forms.Panel();
@@ -32,8 +34,6 @@
             this.audioButton = new System.Windows.Forms.Button();
             this.assetButton = new System.Windows.Forms.Button();
             this.spritesButton = new System.Windows.Forms.Button();
-            this.spriteCanvasUserControl1 = new VarCoreStudio.SpriteCanvasUserControl();
-            this.assetLibUserControl1 = new VarCoreStudio.AssetLibUserControl();
             this.spriteCanvasPanel.SuspendLayout();
             this.assetPanel.SuspendLayout();
             this.docPanel.SuspendLayout();
@@ -42,19 +42,33 @@
             // 
             // spriteCanvasPanel
             // 
-            this.spriteCanvasPanel.Controls.Add(this.spriteCanvasUserControl1);
+            this.spriteCanvasPanel.Controls.Add(this.spriteCanvasUserControl);
             this.spriteCanvasPanel.Location = new System.Drawing.Point(98, 12);
             this.spriteCanvasPanel.Name = "spriteCanvasPanel";
             this.spriteCanvasPanel.Size = new System.Drawing.Size(50, 39);
             this.spriteCanvasPanel.TabIndex = 17;
             // 
+            // spriteCanvasUserControl
+            // 
+            this.spriteCanvasUserControl.Location = new System.Drawing.Point(0, 0);
+            this.spriteCanvasUserControl.Name = "spriteCanvasUserControl";
+            this.spriteCanvasUserControl.Size = new System.Drawing.Size(624, 415);
+            this.spriteCanvasUserControl.TabIndex = 0;
+            // 
             // assetPanel
             // 
-            this.assetPanel.Controls.Add(this.assetLibUserControl1);
+            this.assetPanel.Controls.Add(this.assetLibUserControl);
             this.assetPanel.Location = new System.Drawing.Point(98, 12);
             this.assetPanel.Name = "assetPanel";
             this.assetPanel.Size = new System.Drawing.Size(86, 84);
             this.assetPanel.TabIndex = 16;
+            // 
+            // assetLibUserControl
+            // 
+            this.assetLibUserControl.Location = new System.Drawing.Point(0, 0);
+            this.assetLibUserControl.Name = "assetLibUserControl";
+            this.assetLibUserControl.Size = new System.Drawing.Size(652, 505);
+            this.assetLibUserControl.TabIndex = 0;
             // 
             // docPanel
             // 
@@ -129,20 +143,6 @@
             this.spritesButton.UseVisualStyleBackColor = true;
             this.spritesButton.Click += new System.EventHandler(this.spritesButton_Click);
             // 
-            // spriteCanvasUserControl1
-            // 
-            this.spriteCanvasUserControl1.Location = new System.Drawing.Point(0, 0);
-            this.spriteCanvasUserControl1.Name = "spriteCanvasUserControl1";
-            this.spriteCanvasUserControl1.Size = new System.Drawing.Size(624, 415);
-            this.spriteCanvasUserControl1.TabIndex = 0;
-            // 
-            // assetLibUserControl1
-            // 
-            this.assetLibUserControl1.Location = new System.Drawing.Point(0, 0);
-            this.assetLibUserControl1.Name = "assetLibUserControl1";
-            this.assetLibUserControl1.Size = new System.Drawing.Size(652, 505);
-            this.assetLibUserControl1.TabIndex = 0;
-            // 
             // VarCoreStudio
             // 
             this.ClientSize = new System.Drawing.Size(736, 505);
@@ -173,8 +173,8 @@
         private System.Windows.Forms.Button audioButton;
         private System.Windows.Forms.Button assetButton;
         private System.Windows.Forms.Button spritesButton;
-        private VarCoreStudio.SpriteCanvasUserControl spriteCanvasUserControl1;
-        private VarCoreStudio.AssetLibUserControl assetLibUserControl1;
+        private SpriteCanvasUserControl spriteCanvasUserControl;
+        private AssetLibUserControl assetLibUserControl;
     }
 }
 
