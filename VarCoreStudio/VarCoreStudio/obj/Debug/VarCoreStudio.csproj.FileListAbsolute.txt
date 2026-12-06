@@ -29,3 +29,4 @@ C:\Users\koivu\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{a
 C:\Users\koivu\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{f441d439-9e33-4773-b95d-20994a126633}\Temp\VarCoreVerify-ecb87959-74e7-4a03-bee6-2f36a3bada24\VarCoreStudio.exe.config
 C:\Users\koivu\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{f441d439-9e33-4773-b95d-20994a126633}\Temp\VarCoreVerify-ecb87959-74e7-4a03-bee6-2f36a3bada24\VarCoreStudio.exe
 C:\Users\koivu\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{f441d439-9e33-4773-b95d-20994a126633}\Temp\VarCoreVerify-ecb87959-74e7-4a03-bee6-2f36a3bada24\VarCoreStudio.pdb
+E:\Semester 3\App Dev (desktop)\Project\AppDevProject\VarCoreStudio\VarCoreStudio\obj\Debug\VarCoreStudio.ColorPalette.resources

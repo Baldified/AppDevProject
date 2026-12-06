@@ -16,7 +16,7 @@ namespace VarCoreStudio
     public partial class SpriteCanvasUserControl : UserControl
     {
         ImageFormat format = ImageFormat.Png; //DEFAULT
-        private Color drawingColor = Color.Black;
+        private Color drawingColor = Color.Black; //DEFAULT
         Bitmap drawing;
         Graphics g;
         string fileName;

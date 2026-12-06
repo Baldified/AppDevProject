@@ -1,7 +1,28 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\koivu\\Downloads\\APPDEVACTUAL\\VarCoreStudio\\",
-  "Documents": [],
+  "WorkspaceRootPath": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|e:\\semester 3\\app dev (desktop)\\project\\appdevproject\\varcorestudio\\varcorestudio\\varcorestudio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|solutionrelative:varcorestudio\\varcorestudio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|e:\\semester 3\\app dev (desktop)\\project\\appdevproject\\varcorestudio\\varcorestudio\\varcorestudio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|solutionrelative:varcorestudio\\varcorestudio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|e:\\semester 3\\app dev (desktop)\\project\\appdevproject\\varcorestudio\\varcorestudio\\varcorestudio.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|solutionrelative:varcorestudio\\varcorestudio.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|e:\\semester 3\\app dev (desktop)\\project\\appdevproject\\varcorestudio\\varcorestudio\\spritecanvasusercontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|solutionrelative:varcorestudio\\spritecanvasusercontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|e:\\semester 3\\app dev (desktop)\\project\\appdevproject\\varcorestudio\\varcorestudio\\spritecanvasusercontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E1E0E3C7-36DC-4726-AF1A-693CDACA7DD7}|VarCoreStudio\\VarCoreStudio.csproj|solutionrelative:varcorestudio\\spritecanvasusercontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -22,6 +43,69 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "VarCoreStudio.Designer.cs",
+              "DocumentMoniker": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\VarCoreStudio.Designer.cs",
+              "RelativeDocumentMoniker": "VarCoreStudio\\VarCoreStudio.Designer.cs",
+              "ToolTip": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\VarCoreStudio.Designer.cs",
+              "RelativeToolTip": "VarCoreStudio\\VarCoreStudio.Designer.cs",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAewHAAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T00:44:57.346Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "VarCoreStudio.cs",
+              "DocumentMoniker": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\VarCoreStudio.cs",
+              "RelativeDocumentMoniker": "VarCoreStudio\\VarCoreStudio.cs",
+              "ToolTip": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\VarCoreStudio.cs",
+              "RelativeToolTip": "VarCoreStudio\\VarCoreStudio.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAuwBgAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T00:44:51.598Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "VarCoreStudio.cs [Design]",
+              "DocumentMoniker": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\VarCoreStudio.cs",
+              "RelativeDocumentMoniker": "VarCoreStudio\\VarCoreStudio.cs",
+              "ToolTip": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\VarCoreStudio.cs [Design]",
+              "RelativeToolTip": "VarCoreStudio\\VarCoreStudio.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T00:44:34.885Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SpriteCanvasUserControl.cs",
+              "DocumentMoniker": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\SpriteCanvasUserControl.cs",
+              "RelativeDocumentMoniker": "VarCoreStudio\\SpriteCanvasUserControl.cs",
+              "ToolTip": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\SpriteCanvasUserControl.cs",
+              "RelativeToolTip": "VarCoreStudio\\SpriteCanvasUserControl.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAAABQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T00:43:12.488Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SpriteCanvasUserControl.cs [Design]",
+              "DocumentMoniker": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\SpriteCanvasUserControl.cs",
+              "RelativeDocumentMoniker": "VarCoreStudio\\SpriteCanvasUserControl.cs",
+              "ToolTip": "E:\\Semester 3\\App Dev (desktop)\\Project\\AppDevProject\\VarCoreStudio\\VarCoreStudio\\SpriteCanvasUserControl.cs [Design]",
+              "RelativeToolTip": "VarCoreStudio\\SpriteCanvasUserControl.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T00:43:06.262Z",
+              "EditorCaption": " [Design]"
             }
           ]
         }
