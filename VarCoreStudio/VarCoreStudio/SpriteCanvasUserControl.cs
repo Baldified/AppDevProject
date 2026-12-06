@@ -344,10 +344,10 @@ namespace VarCoreStudio
 
         private bool BGWarning(string type)
         {
-            DialogResult result = MessageBox.Show(""); ;
+            DialogResult result = DialogResult.No;
             if (type.Equals("background"))
                 result = MessageBox.Show("This will clear anything you have drawn.", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-            if(type.Equals("imagesave"))
+            else if(type.Equals("imagesave"))
                  result = MessageBox.Show("This file name already exists. Are you sure you want to overwrite.", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (result == DialogResult.Yes)
                 return true;
