@@ -18,6 +18,7 @@ namespace VarCoreStudio
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AudioEditor));
             this.layout = new System.Windows.Forms.TableLayoutPanel();
             this.open = new System.Windows.Forms.Button();
             this.fileLabel = new System.Windows.Forms.Label();
@@ -36,9 +37,7 @@ namespace VarCoreStudio
             // 
             // layout
             // 
-            this.layout.ColumnCount = 2;
-            this.layout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.layout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            resources.ApplyResources(this.layout, "layout");
             this.layout.Controls.Add(this.open, 0, 0);
             this.layout.Controls.Add(this.fileLabel, 1, 0);
             this.layout.Controls.Add(this.waveform, 0, 1);
@@ -48,50 +47,26 @@ namespace VarCoreStudio
             this.layout.Controls.Add(this.end, 1, 3);
             this.layout.Controls.Add(this.play, 0, 4);
             this.layout.Controls.Add(this.export, 1, 4);
-            this.layout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layout.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize;
-            this.layout.Location = new System.Drawing.Point(0, 0);
             this.layout.Name = "layout";
-            this.layout.Padding = new System.Windows.Forms.Padding(12);
-            this.layout.RowCount = 5;
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 106F));
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.Size = new System.Drawing.Size(625, 481);
-            this.layout.TabIndex = 0;
             // 
             // open
             // 
-            this.open.AutoSize = true;
-            this.open.Location = new System.Drawing.Point(15, 15);
+            resources.ApplyResources(this.open, "open");
             this.open.Name = "open";
-            this.open.Size = new System.Drawing.Size(75, 23);
-            this.open.TabIndex = 0;
-            this.open.Text = "Open audio";
             this.open.Click += new System.EventHandler(this.OpenAudio);
             // 
             // fileLabel
             // 
-            this.fileLabel.AutoSize = true;
-            this.fileLabel.Location = new System.Drawing.Point(99, 12);
+            resources.ApplyResources(this.fileLabel, "fileLabel");
             this.fileLabel.Name = "fileLabel";
-            this.fileLabel.Size = new System.Drawing.Size(109, 13);
-            this.fileLabel.TabIndex = 1;
-            this.fileLabel.Text = "No audio file selected";
             // 
             // waveform
             // 
-            this.waveform.AccessibleName = "Audio waveform";
+            resources.ApplyResources(this.waveform, "waveform");
             this.waveform.BackColor = System.Drawing.Color.White;
             this.layout.SetColumnSpan(this.waveform, 2);
-            this.waveform.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.waveform.Location = new System.Drawing.Point(15, 44);
             this.waveform.Name = "waveform";
-            this.waveform.Size = new System.Drawing.Size(595, 100);
-            this.waveform.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.waveform.TabIndex = 2;
             this.waveform.TabStop = false;
             this.waveform.MouseDown += new System.Windows.Forms.MouseEventHandler(this.BeginSeek);
             this.waveform.MouseMove += new System.Windows.Forms.MouseEventHandler(this.DragSeek);
@@ -99,84 +74,65 @@ namespace VarCoreStudio
             // 
             // startLabel
             // 
-            this.startLabel.AutoSize = true;
-            this.startLabel.Location = new System.Drawing.Point(15, 147);
+            resources.ApplyResources(this.startLabel, "startLabel");
             this.startLabel.Name = "startLabel";
-            this.startLabel.Size = new System.Drawing.Size(78, 13);
-            this.startLabel.TabIndex = 3;
-            this.startLabel.Text = "Start (seconds)";
             // 
             // start
             // 
+            resources.ApplyResources(this.start, "start");
             this.start.DecimalPlaces = 3;
             this.start.Increment = new decimal(new int[] {
             1,
             0,
             0,
             65536});
-            this.start.Location = new System.Drawing.Point(99, 150);
             this.start.Maximum = new decimal(new int[] {
             0,
             0,
             0,
             0});
             this.start.Name = "start";
-            this.start.Size = new System.Drawing.Size(120, 20);
-            this.start.TabIndex = 4;
             this.start.ValueChanged += new System.EventHandler(this.SelectionChanged);
             // 
             // endLabel
             // 
-            this.endLabel.AutoSize = true;
-            this.endLabel.Location = new System.Drawing.Point(15, 173);
+            resources.ApplyResources(this.endLabel, "endLabel");
             this.endLabel.Name = "endLabel";
-            this.endLabel.Size = new System.Drawing.Size(75, 13);
-            this.endLabel.TabIndex = 5;
-            this.endLabel.Text = "End (seconds)";
             // 
             // end
             // 
+            resources.ApplyResources(this.end, "end");
             this.end.DecimalPlaces = 3;
             this.end.Increment = new decimal(new int[] {
             1,
             0,
             0,
             65536});
-            this.end.Location = new System.Drawing.Point(99, 176);
             this.end.Maximum = new decimal(new int[] {
             0,
             0,
             0,
             0});
             this.end.Name = "end";
-            this.end.Size = new System.Drawing.Size(120, 20);
-            this.end.TabIndex = 6;
             this.end.ValueChanged += new System.EventHandler(this.SelectionChanged);
             // 
             // play
             // 
-            this.play.Location = new System.Drawing.Point(15, 202);
+            resources.ApplyResources(this.play, "play");
             this.play.Name = "play";
-            this.play.Size = new System.Drawing.Size(75, 23);
-            this.play.TabIndex = 7;
-            this.play.Text = "Play";
             this.play.Click += new System.EventHandler(this.PlayOrPause);
             // 
             // export
             // 
-            this.export.AutoSize = true;
-            this.export.Location = new System.Drawing.Point(99, 202);
+            resources.ApplyResources(this.export, "export");
             this.export.Name = "export";
-            this.export.Size = new System.Drawing.Size(75, 23);
-            this.export.TabIndex = 8;
-            this.export.Text = "Export WAV";
             this.export.Click += new System.EventHandler(this.ExportWav);
             // 
             // AudioEditor
             // 
+            resources.ApplyResources(this, "$this");
             this.Controls.Add(this.layout);
             this.Name = "AudioEditor";
-            this.Size = new System.Drawing.Size(625, 481);
             this.VisibleChanged += new System.EventHandler(this.AudioEditor_VisibleChanged);
             this.layout.ResumeLayout(false);
             this.layout.PerformLayout();

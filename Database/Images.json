@@ -13,6 +13,20 @@
       "ImagePath": "Sprites\\SavedSprites\\test.png",
       "ImageType": "Sprite",
       "DateAdded": "2026-12-06"
+    },
+    {
+      "ImageID": 3,
+      "ImageName": "math",
+      "ImagePath": "Sprites\\ImportedSprites\\math.png",
+      "ImageType": "Imported",
+      "DateAdded": "2026-12-06"
+    },
+    {
+      "ImageID": 4,
+      "ImageName": "math",
+      "ImagePath": "Sprites\\SavedSprites\\math.bmp",
+      "ImageType": "Sprite",
+      "DateAdded": "2026-12-06"
     }
   ]
 }

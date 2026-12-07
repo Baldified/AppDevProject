@@ -39,6 +39,7 @@
     <Reference Include="System">
       <HintPath>C:\Windows\Microsoft.NET\Framework64\v2.0.50727\System.dll</HintPath>
     </Reference>
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -64,6 +65,7 @@
     <Compile Include="AssetLibUserControl.Designer.cs">
       <DependentUpon>AssetLibUserControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="ChangeLanguage.cs" />
     <Compile Include="ColorPaletteForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -76,6 +78,18 @@
     <Compile Include="ColorPalette.Designer.cs">
       <DependentUpon>ColorPalette.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="AssetLibUserControl.es.resx">
+      <DependentUpon>AssetLibUserControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AssetLibUserControl.fr-CA.resx">
+      <DependentUpon>AssetLibUserControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AudioEditor.es.resx">
+      <DependentUpon>AudioEditor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AudioEditor.fr-CA.resx">
+      <DependentUpon>AudioEditor.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="AudioEditor.resx">
       <DependentUpon>AudioEditor.cs</DependentUpon>
     </EmbeddedResource>
@@ -113,11 +127,56 @@
     <EmbeddedResource Include="AssetLibUserControl.resx">
       <DependentUpon>AssetLibUserControl.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ColorPaletteForm.es.resx">
+      <DependentUpon>ColorPaletteForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ColorPaletteForm.fr-CA.resx">
+      <DependentUpon>ColorPaletteForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ColorPaletteForm.resx">
+      <DependentUpon>ColorPaletteForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HomeUserControl.en.resx">
+      <DependentUpon>HomeUserControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HomeUserControl.es.resx">
+      <DependentUpon>HomeUserControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HomeUserControl.fr-CA.resx">
+      <DependentUpon>HomeUserControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="HomeUserControl.resx">
       <DependentUpon>HomeUserControl.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="SpriteCanvasUserControl.en.resx">
+      <DependentUpon>SpriteCanvasUserControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SpriteCanvasUserControl.es.resx">
+      <DependentUpon>SpriteCanvasUserControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SpriteCanvasUserControl.fr-CA.resx">
+      <DependentUpon>SpriteCanvasUserControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SpriteCanvasUserControl.resx">
       <DependentUpon>SpriteCanvasUserControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SpriteConverter.es.resx">
+      <DependentUpon>SpriteConverter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SpriteConverter.fr-CA.resx">
+      <DependentUpon>SpriteConverter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SpriteConverter.resx">
+      <DependentUpon>SpriteConverter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VarCoreStudio.en.resx">
+      <DependentUpon>VarCoreStudio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VarCoreStudio.es.resx">
+      <DependentUpon>VarCoreStudio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VarCoreStudio.fr-CA.resx">
+      <DependentUpon>VarCoreStudio.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="VarCoreStudio.resx">
       <DependentUpon>VarCoreStudio.cs</DependentUpon>

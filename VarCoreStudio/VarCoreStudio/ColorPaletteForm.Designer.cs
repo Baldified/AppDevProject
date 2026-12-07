@@ -13,41 +13,62 @@ namespace VarCoreStudio
 
         private void InitializeComponent()
         {
-            this.palette = new ColorPalette();
-            this.preview = new Panel();
-            this.actions = new FlowLayoutPanel();
-            this.selectButton = new Button();
-            this.cancelButton = new Button();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ColorPaletteForm));
+            this.preview = new System.Windows.Forms.Panel();
+            this.actions = new System.Windows.Forms.FlowLayoutPanel();
+            this.cancelButton = new System.Windows.Forms.Button();
+            this.selectButton = new System.Windows.Forms.Button();
+            this.actions.SuspendLayout();
             this.SuspendLayout();
-            this.palette.Dock = DockStyle.Fill;
-            this.preview.AccessibleName = "Selected color";
-            this.preview.BackColor = Color.Black;
-            this.preview.BorderStyle = BorderStyle.FixedSingle;
-            this.preview.Size = new Size(40, 23);
-            this.selectButton.Text = "Select";
-            this.selectButton.DialogResult = DialogResult.OK;
-            this.cancelButton.Text = "Cancel";
-            this.cancelButton.DialogResult = DialogResult.Cancel;
-            this.actions.AutoSize = true;
-            this.actions.Dock = DockStyle.Bottom;
-            this.actions.FlowDirection = FlowDirection.RightToLeft;
+            // 
+            // palette
+            // 
+            resources.ApplyResources(this.palette, "palette");
+            this.palette.Name = "palette";
+            // 
+            // preview
+            // 
+            resources.ApplyResources(this.preview, "preview");
+            this.preview.BackColor = System.Drawing.Color.Black;
+            this.preview.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.preview.Name = "preview";
+            // 
+            // actions
+            // 
+            resources.ApplyResources(this.actions, "actions");
             this.actions.Controls.Add(this.cancelButton);
             this.actions.Controls.Add(this.selectButton);
             this.actions.Controls.Add(this.preview);
+            this.actions.Name = "actions";
+            // 
+            // cancelButton
+            // 
+            resources.ApplyResources(this.cancelButton, "cancelButton");
+            this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.cancelButton.Name = "cancelButton";
+            // 
+            // selectButton
+            // 
+            resources.ApplyResources(this.selectButton, "selectButton");
+            this.selectButton.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.selectButton.Name = "selectButton";
+            // 
+            // ColorPaletteForm
+            // 
+            this.AcceptButton = this.selectButton;
+            resources.ApplyResources(this, "$this");
+            this.CancelButton = this.cancelButton;
             this.Controls.Add(this.palette);
             this.Controls.Add(this.actions);
-            this.AcceptButton = this.selectButton;
-            this.CancelButton = this.cancelButton;
-            this.ClientSize = new Size(400, 280);
-            this.Padding = new Padding(8);
-            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
+            this.Name = "ColorPaletteForm";
             this.ShowInTaskbar = false;
-            this.StartPosition = FormStartPosition.CenterParent;
-            this.Text = "Color Palette";
+            this.actions.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
     }
 }

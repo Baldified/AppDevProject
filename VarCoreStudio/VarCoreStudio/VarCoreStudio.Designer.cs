@@ -23,11 +23,15 @@ namespace VarCoreStudio
         private void InitializeComponent()
         {
             this.spriteCanvasPanel = new System.Windows.Forms.Panel();
+            this.spriteCanvasUserControl = new SpriteCanvasUserControl();
             this.homePanel = new System.Windows.Forms.Panel();
+            this.homeUserControl = new HomeUserControl();
             this.assetPanel = new System.Windows.Forms.Panel();
+            this.assetLibUserControl = new AssetLibUserControl();
             this.docPanel = new System.Windows.Forms.Panel();
             this.converterPanel = new System.Windows.Forms.Panel();
             this.audioPanel = new System.Windows.Forms.Panel();
+            this.audioEditor1 = new AudioEditor();
             this.docButton = new System.Windows.Forms.Button();
             this.converterButton = new System.Windows.Forms.Button();
             this.audioButton = new System.Windows.Forms.Button();
@@ -35,12 +39,12 @@ namespace VarCoreStudio
             this.spritesButton = new System.Windows.Forms.Button();
             this.homeButton = new System.Windows.Forms.Button();
             this.tabPanel = new System.Windows.Forms.Panel();
+            this.languageLabel = new System.Windows.Forms.Label();
+            this.languageComboBox = new System.Windows.Forms.ComboBox();
             this.mainPanel = new System.Windows.Forms.Panel();
-            this.homeUserControl = new HomeUserControl();
-            this.spriteCanvasUserControl = new SpriteCanvasUserControl();
-            this.spriteConverter = new SpriteConverter();
-            this.audioEditor1 = new AudioEditor();
-            this.assetLibUserControl = new AssetLibUserControl();
+            this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1 = new HomeUserControl();
+            this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e = new HomeUserControl();
+            this.spriteConverter1 = new SpriteConverter();
             this.spriteCanvasPanel.SuspendLayout();
             this.homePanel.SuspendLayout();
             this.assetPanel.SuspendLayout();
@@ -59,6 +63,13 @@ namespace VarCoreStudio
             this.spriteCanvasPanel.Size = new System.Drawing.Size(98, 504);
             this.spriteCanvasPanel.TabIndex = 17;
             // 
+            // spriteCanvasUserControl
+            // 
+            this.spriteCanvasUserControl.Location = new System.Drawing.Point(0, 0);
+            this.spriteCanvasUserControl.Name = "spriteCanvasUserControl";
+            this.spriteCanvasUserControl.Size = new System.Drawing.Size(624, 415);
+            this.spriteCanvasUserControl.TabIndex = 19;
+            // 
             // homePanel
             // 
             this.homePanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -68,6 +79,15 @@ namespace VarCoreStudio
             this.homePanel.Size = new System.Drawing.Size(76, 504);
             this.homePanel.TabIndex = 18;
             // 
+            // homeUserControl
+            // 
+            this.homeUserControl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.homeUserControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.homeUserControl.Location = new System.Drawing.Point(-1, -1);
+            this.homeUserControl.Name = "homeUserControl";
+            this.homeUserControl.Size = new System.Drawing.Size(626, 504);
+            this.homeUserControl.TabIndex = 0;
+            // 
             // assetPanel
             // 
             this.assetPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -76,6 +96,14 @@ namespace VarCoreStudio
             this.assetPanel.Name = "assetPanel";
             this.assetPanel.Size = new System.Drawing.Size(100, 503);
             this.assetPanel.TabIndex = 16;
+            // 
+            // assetLibUserControl
+            // 
+            this.assetLibUserControl.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.assetLibUserControl.Location = new System.Drawing.Point(0, 0);
+            this.assetLibUserControl.Name = "assetLibUserControl";
+            this.assetLibUserControl.Size = new System.Drawing.Size(98, 501);
+            this.assetLibUserControl.TabIndex = 0;
             // 
             // docPanel
             // 
@@ -88,7 +116,7 @@ namespace VarCoreStudio
             // converterPanel
             // 
             this.converterPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.converterPanel.Controls.Add(this.spriteConverter);
+            this.converterPanel.Controls.Add(this.spriteConverter1);
             this.converterPanel.Location = new System.Drawing.Point(390, 0);
             this.converterPanel.Name = "converterPanel";
             this.converterPanel.Size = new System.Drawing.Size(100, 504);
@@ -102,6 +130,14 @@ namespace VarCoreStudio
             this.audioPanel.Name = "audioPanel";
             this.audioPanel.Size = new System.Drawing.Size(91, 504);
             this.audioPanel.TabIndex = 7;
+            // 
+            // audioEditor1
+            // 
+            this.audioEditor1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.audioEditor1.Location = new System.Drawing.Point(0, 0);
+            this.audioEditor1.Name = "audioEditor1";
+            this.audioEditor1.Size = new System.Drawing.Size(89, 502);
+            this.audioEditor1.TabIndex = 0;
             // 
             // docButton
             // 
@@ -166,6 +202,8 @@ namespace VarCoreStudio
             // tabPanel
             // 
             this.tabPanel.AutoScroll = true;
+            this.tabPanel.Controls.Add(this.languageLabel);
+            this.tabPanel.Controls.Add(this.languageComboBox);
             this.tabPanel.Controls.Add(this.homeButton);
             this.tabPanel.Controls.Add(this.spritesButton);
             this.tabPanel.Controls.Add(this.assetButton);
@@ -176,6 +214,29 @@ namespace VarCoreStudio
             this.tabPanel.Name = "tabPanel";
             this.tabPanel.Size = new System.Drawing.Size(90, 504);
             this.tabPanel.TabIndex = 19;
+            // 
+            // languageLabel
+            // 
+            this.languageLabel.Location = new System.Drawing.Point(11, 284);
+            this.languageLabel.Name = "languageLabel";
+            this.languageLabel.Size = new System.Drawing.Size(71, 23);
+            this.languageLabel.TabIndex = 8;
+            this.languageLabel.Text = "Language";
+            this.languageLabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            // 
+            // languageComboBox
+            // 
+            this.languageComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.languageComboBox.FormattingEnabled = true;
+            this.languageComboBox.Items.AddRange(new object[] {
+            "English",
+            "Français",
+            "Español"});
+            this.languageComboBox.Location = new System.Drawing.Point(10, 303);
+            this.languageComboBox.Name = "languageComboBox";
+            this.languageComboBox.Size = new System.Drawing.Size(72, 21);
+            this.languageComboBox.TabIndex = 7;
+            this.languageComboBox.SelectedIndexChanged += new System.EventHandler(this.languageComboBox_SelectedIndexChanged);
             // 
             // mainPanel
             // 
@@ -190,46 +251,31 @@ namespace VarCoreStudio
             this.mainPanel.Size = new System.Drawing.Size(644, 504);
             this.mainPanel.TabIndex = 20;
             // 
-            // homeUserControl
+            // object_a772e2e2_83eb_4d99_b6b4_711e062d4da1
             // 
-            this.homeUserControl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.homeUserControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.homeUserControl.Location = new System.Drawing.Point(-1, -1);
-            this.homeUserControl.Name = "homeUserControl";
-            this.homeUserControl.Size = new System.Drawing.Size(626, 504);
-            this.homeUserControl.TabIndex = 0;
+            this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Location = new System.Drawing.Point(-1, -1);
+            this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Name = "object_a772e2e2_83eb_4d99_b6b4_711e062d4da1";
+            this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Size = new System.Drawing.Size(650, 503);
+            this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.TabIndex = 0;
             // 
-            // spriteCanvasUserControl
+            // object_0c5900d7_5e34_45b9_ae16_66a4779e504e
             // 
-            this.spriteCanvasUserControl.Location = new System.Drawing.Point(0, 0);
-            this.spriteCanvasUserControl.Name = "spriteCanvasUserControl";
-            this.spriteCanvasUserControl.Size = new System.Drawing.Size(624, 415);
-            this.spriteCanvasUserControl.TabIndex = 19;
+            this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Location = new System.Drawing.Point(-1, -1);
+            this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Name = "object_0c5900d7_5e34_45b9_ae16_66a4779e504e";
+            this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Size = new System.Drawing.Size(650, 503);
+            this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e.TabIndex = 0;
             // 
-            // spriteConverter
+            // spriteConverter1
             // 
-            this.spriteConverter.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.spriteConverter.Location = new System.Drawing.Point(0, 0);
-            this.spriteConverter.Name = "spriteConverter";
-            this.spriteConverter.Padding = new System.Windows.Forms.Padding(10);
-            this.spriteConverter.Size = new System.Drawing.Size(98, 502);
-            this.spriteConverter.TabIndex = 0;
-            // 
-            // audioEditor1
-            // 
-            this.audioEditor1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.audioEditor1.Location = new System.Drawing.Point(0, 0);
-            this.audioEditor1.Name = "audioEditor1";
-            this.audioEditor1.Size = new System.Drawing.Size(89, 502);
-            this.audioEditor1.TabIndex = 0;
-            // 
-            // assetLibUserControl
-            // 
-            this.assetLibUserControl.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.assetLibUserControl.Location = new System.Drawing.Point(0, 0);
-            this.assetLibUserControl.Name = "assetLibUserControl";
-            this.assetLibUserControl.Size = new System.Drawing.Size(98, 501);
-            this.assetLibUserControl.TabIndex = 0;
+            this.spriteConverter1.Location = new System.Drawing.Point(0, 0);
+            this.spriteConverter1.Name = "spriteConverter1";
+            this.spriteConverter1.Padding = new System.Windows.Forms.Padding(10);
+            this.spriteConverter1.Size = new System.Drawing.Size(625, 480);
+            this.spriteConverter1.TabIndex = 0;
             // 
             // VarCoreStudio
             // 
@@ -253,7 +299,6 @@ namespace VarCoreStudio
         private System.Windows.Forms.Panel spriteCanvasPanel;
         private System.Windows.Forms.Panel assetPanel;
         private System.Windows.Forms.Panel docPanel;
-        private SpriteConverter spriteConverter;
         private System.Windows.Forms.Panel converterPanel;
         private System.Windows.Forms.Panel audioPanel;
         private System.Windows.Forms.Button docButton;
@@ -269,6 +314,11 @@ namespace VarCoreStudio
         private System.Windows.Forms.Panel tabPanel;
         private System.Windows.Forms.Panel mainPanel;
         private AudioEditor audioEditor1;
+        private System.Windows.Forms.ComboBox languageComboBox;
+        private HomeUserControl object_a772e2e2_83eb_4d99_b6b4_711e062d4da1;
+        private HomeUserControl object_0c5900d7_5e34_45b9_ae16_66a4779e504e;
+        private System.Windows.Forms.Label languageLabel;
+        private SpriteConverter spriteConverter1;
     }
 }
 

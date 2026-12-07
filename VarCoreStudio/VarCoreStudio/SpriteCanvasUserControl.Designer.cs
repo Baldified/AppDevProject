@@ -30,6 +30,7 @@ namespace VarCoreStudio
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SpriteCanvasUserControl));
             this.spriteCanvasPictureBox = new System.Windows.Forms.PictureBox();
             this.saveButton = new System.Windows.Forms.Button();
             this.fileNameLabel = new System.Windows.Forms.Label();
@@ -50,11 +51,9 @@ namespace VarCoreStudio
             // 
             // spriteCanvasPictureBox
             // 
+            resources.ApplyResources(this.spriteCanvasPictureBox, "spriteCanvasPictureBox");
             this.spriteCanvasPictureBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.spriteCanvasPictureBox.Location = new System.Drawing.Point(3, 27);
             this.spriteCanvasPictureBox.Name = "spriteCanvasPictureBox";
-            this.spriteCanvasPictureBox.Size = new System.Drawing.Size(618, 327);
-            this.spriteCanvasPictureBox.TabIndex = 0;
             this.spriteCanvasPictureBox.TabStop = false;
             this.spriteCanvasPictureBox.MouseDown += new System.Windows.Forms.MouseEventHandler(this.spriteCanvasPictureBox_MouseDown);
             this.spriteCanvasPictureBox.MouseMove += new System.Windows.Forms.MouseEventHandler(this.spriteCanvasPictureBox_MouseMove);
@@ -62,126 +61,97 @@ namespace VarCoreStudio
             // 
             // saveButton
             // 
-            this.saveButton.Location = new System.Drawing.Point(69, 373);
+            resources.ApplyResources(this.saveButton, "saveButton");
             this.saveButton.Name = "saveButton";
-            this.saveButton.Size = new System.Drawing.Size(62, 36);
-            this.saveButton.TabIndex = 1;
-            this.saveButton.Text = "Save";
             this.saveButton.UseVisualStyleBackColor = true;
             this.saveButton.Click += new System.EventHandler(this.saveButton_Click);
             // 
             // fileNameLabel
             // 
-            this.fileNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.fileNameLabel.Location = new System.Drawing.Point(222, 383);
+            resources.ApplyResources(this.fileNameLabel, "fileNameLabel");
             this.fileNameLabel.Name = "fileNameLabel";
-            this.fileNameLabel.Size = new System.Drawing.Size(74, 18);
-            this.fileNameLabel.TabIndex = 0;
-            this.fileNameLabel.Text = "File Name :";
             // 
             // fileNameTextBox
             // 
-            this.fileNameTextBox.Location = new System.Drawing.Point(302, 382);
+            resources.ApplyResources(this.fileNameTextBox, "fileNameTextBox");
             this.fileNameTextBox.Name = "fileNameTextBox";
-            this.fileNameTextBox.Size = new System.Drawing.Size(116, 20);
-            this.fileNameTextBox.TabIndex = 2;
             // 
             // formatComboBox
             // 
+            resources.ApplyResources(this.formatComboBox, "formatComboBox");
             this.formatComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.formatComboBox.FormattingEnabled = true;
             this.formatComboBox.Items.AddRange(new object[] {
-            "png",
-            "jpg",
-            "jpeg",
-            "bitmap"});
-            this.formatComboBox.Location = new System.Drawing.Point(492, 382);
+            resources.GetString("formatComboBox.Items"),
+            resources.GetString("formatComboBox.Items1"),
+            resources.GetString("formatComboBox.Items2"),
+            resources.GetString("formatComboBox.Items3")});
             this.formatComboBox.Name = "formatComboBox";
-            this.formatComboBox.Size = new System.Drawing.Size(121, 21);
-            this.formatComboBox.TabIndex = 4;
             this.formatComboBox.SelectedIndexChanged += new System.EventHandler(this.formatComboBox_SelectedIndexChanged);
             // 
             // formatLabel
             // 
-            this.formatLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.formatLabel.Location = new System.Drawing.Point(431, 383);
+            resources.ApplyResources(this.formatLabel, "formatLabel");
             this.formatLabel.Name = "formatLabel";
-            this.formatLabel.Size = new System.Drawing.Size(55, 18);
-            this.formatLabel.TabIndex = 5;
-            this.formatLabel.Text = "Format :";
             // 
             // clearButton
             // 
-            this.clearButton.Location = new System.Drawing.Point(5, 373);
+            resources.ApplyResources(this.clearButton, "clearButton");
             this.clearButton.Name = "clearButton";
-            this.clearButton.Size = new System.Drawing.Size(58, 36);
-            this.clearButton.TabIndex = 6;
-            this.clearButton.Text = "Clear";
             this.clearButton.UseVisualStyleBackColor = true;
             this.clearButton.Click += new System.EventHandler(this.clearButton_Click);
             // 
             // menuStrip
             // 
+            resources.ApplyResources(this.menuStrip, "menuStrip");
             this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.colorToolStripMenuItem,
             this.backgroundToolStripMenuItem});
-            this.menuStrip.Location = new System.Drawing.Point(0, 0);
             this.menuStrip.Name = "menuStrip";
-            this.menuStrip.Size = new System.Drawing.Size(624, 24);
-            this.menuStrip.TabIndex = 7;
-            this.menuStrip.Text = "menuStrip1";
             // 
             // colorToolStripMenuItem
             // 
+            resources.ApplyResources(this.colorToolStripMenuItem, "colorToolStripMenuItem");
             this.colorToolStripMenuItem.Name = "colorToolStripMenuItem";
-            this.colorToolStripMenuItem.Size = new System.Drawing.Size(48, 20);
-            this.colorToolStripMenuItem.Text = "&Color";
             this.colorToolStripMenuItem.Click += new System.EventHandler(this.colorToolStripMenuItem_Click);
             // 
             // backgroundToolStripMenuItem
             // 
+            resources.ApplyResources(this.backgroundToolStripMenuItem, "backgroundToolStripMenuItem");
             this.backgroundToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.whiteBackgroundMenuItem,
             this.blackBackgroundMenuItem,
             this.transparentBackgroundMenuItem});
             this.backgroundToolStripMenuItem.Name = "backgroundToolStripMenuItem";
-            this.backgroundToolStripMenuItem.Size = new System.Drawing.Size(83, 20);
-            this.backgroundToolStripMenuItem.Text = "Background";
             // 
             // whiteBackgroundMenuItem
             // 
+            resources.ApplyResources(this.whiteBackgroundMenuItem, "whiteBackgroundMenuItem");
             this.whiteBackgroundMenuItem.Name = "whiteBackgroundMenuItem";
-            this.whiteBackgroundMenuItem.Size = new System.Drawing.Size(136, 22);
-            this.whiteBackgroundMenuItem.Text = "White";
             this.whiteBackgroundMenuItem.Click += new System.EventHandler(this.whiteBackgroundMenuItem_Click);
             // 
             // blackBackgroundMenuItem
             // 
+            resources.ApplyResources(this.blackBackgroundMenuItem, "blackBackgroundMenuItem");
             this.blackBackgroundMenuItem.Name = "blackBackgroundMenuItem";
-            this.blackBackgroundMenuItem.Size = new System.Drawing.Size(136, 22);
-            this.blackBackgroundMenuItem.Text = "Black";
             this.blackBackgroundMenuItem.Click += new System.EventHandler(this.blackBackgroundMenuItem_Click);
             // 
             // transparentBackgroundMenuItem
             // 
+            resources.ApplyResources(this.transparentBackgroundMenuItem, "transparentBackgroundMenuItem");
             this.transparentBackgroundMenuItem.Name = "transparentBackgroundMenuItem";
-            this.transparentBackgroundMenuItem.Size = new System.Drawing.Size(136, 22);
-            this.transparentBackgroundMenuItem.Text = "&Transparent";
             this.transparentBackgroundMenuItem.Click += new System.EventHandler(this.transparentBackgroundMenuItem_Click);
             // 
             // removeButton
             // 
-            this.removeButton.Location = new System.Drawing.Point(137, 373);
+            resources.ApplyResources(this.removeButton, "removeButton");
             this.removeButton.Name = "removeButton";
-            this.removeButton.Size = new System.Drawing.Size(62, 36);
-            this.removeButton.TabIndex = 8;
-            this.removeButton.Text = "Remove";
             this.removeButton.UseVisualStyleBackColor = true;
             this.removeButton.Click += new System.EventHandler(this.removeButton_Click);
             // 
             // SpriteCanvasUserControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.removeButton);
             this.Controls.Add(this.clearButton);
@@ -193,7 +163,6 @@ namespace VarCoreStudio
             this.Controls.Add(this.spriteCanvasPictureBox);
             this.Controls.Add(this.menuStrip);
             this.Name = "SpriteCanvasUserControl";
-            this.Size = new System.Drawing.Size(624, 415);
             ((System.ComponentModel.ISupportInitialize)(this.spriteCanvasPictureBox)).EndInit();
             this.menuStrip.ResumeLayout(false);
             this.menuStrip.PerformLayout();

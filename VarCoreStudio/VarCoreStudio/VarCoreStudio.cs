@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml;
 
 namespace VarCoreStudio
 {
@@ -78,7 +80,7 @@ namespace VarCoreStudio
         {
             // Tab Panel Auto Resize
             int tabPanelSize = this.ClientSize.Width / 10;
-            tabPanel.Size = new Size(tabPanelSize, this.ClientSize.Height);
+            tabPanel.Size = new Size(tabPanelSize + 10, this.ClientSize.Height);
             tabPanel.Location = new Point(0, 0);
 
             // Tab Buttons Auto Resize
@@ -103,11 +105,17 @@ namespace VarCoreStudio
             docButton.Size = new Size(tabPanelSize, buttonHeight);
             docButton.Location = new Point(0, converterButton.Location.Y + buttonGap);
 
+            languageLabel.Size = new Size(tabPanelSize - 5, buttonHeight);
+            languageLabel.Location = new Point(0, docButton.Location.Y + buttonGap*13);
+
+            languageComboBox.Width = tabPanelSize - 5;
+            languageComboBox.Location = new Point(0, languageLabel.Location.Y + buttonGap);
+
             // Main Panel Auto Resize
             int mainPanelSize = (this.ClientSize.Width / 10) * 9;
 
             mainPanel.Size = new Size(mainPanelSize, this.ClientSize.Height);
-            mainPanel.Location = new Point(tabPanelSize, 0);
+            mainPanel.Location = new Point(tabPanelSize + 10, 0);
 
             // Assembly Panel Auto Resize
             int w = mainPanel.ClientSize.Width;
@@ -133,6 +141,17 @@ namespace VarCoreStudio
             homeUserControl.Size = mainPanel.ClientSize;
             spriteCanvasUserControl.Size = mainPanel.ClientSize;
             assetLibUserControl.Size = mainPanel.ClientSize;
+        }
+
+        private void languageComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var changeLanguage = new ChangeLanguage();
+            switch(languageComboBox.SelectedIndex)
+            {
+                case 0: changeLanguage.UpdateConfig("language", "en"); Application.Restart(); break;
+                case 1: changeLanguage.UpdateConfig("language", "fr-CA"); Application.Restart(); break;
+                case 2: changeLanguage.UpdateConfig("language", "es"); Application.Restart(); break;
+            }
         }
     }
 }
