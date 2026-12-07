@@ -9,36 +9,8 @@
     },
     {
       "ImageID": 2,
-      "ImageName": "eye.png",
-      "ImagePath": "Sprites\\ImportedSprites\\eye.png",
-      "ImageType": "Imported",
-      "DateAdded": "2026-12-06"
-    },
-    {
-      "ImageID": 6,
-      "ImageName": "math.png",
-      "ImagePath": "Sprites\\ImportedSprites\\math.png",
-      "ImageType": "Imported",
-      "DateAdded": "2026-12-06"
-    },
-    {
-      "ImageID": 8,
-      "ImageName": "test 1",
-      "ImagePath": "Sprites\\SavedSprites\\test 1.png",
-      "ImageType": "Sprite",
-      "DateAdded": "2026-12-06"
-    },
-    {
-      "ImageID": 9,
-      "ImageName": "test 2",
-      "ImagePath": "Sprites\\SavedSprites\\test 2.png",
-      "ImageType": "Sprite",
-      "DateAdded": "2026-12-06"
-    },
-    {
-      "ImageID": 10,
-      "ImageName": "test 3",
-      "ImagePath": "Sprites\\SavedSprites\\test 3.png",
+      "ImageName": "test",
+      "ImagePath": "Sprites\\SavedSprites\\test.png",
       "ImageType": "Sprite",
       "DateAdded": "2026-12-06"
     }

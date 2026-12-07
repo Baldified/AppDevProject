@@ -36,6 +36,7 @@ namespace VarCoreStudio
                     foreach (string sourcePath in file.FileNames)
                     {
                         string fileName = Path.GetFileName(sourcePath);
+                        string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(sourcePath);
                         var images = ImageDBCreate.GetAllImages();
 
                         ImageRecord existingImage = images.FirstOrDefault(image =>
@@ -61,7 +62,7 @@ namespace VarCoreStudio
                         {
                             ImageDBCreate.AddImage(new ImageRecord
                             {
-                                ImageName = fileName,
+                                ImageName = fileNameWithoutExtension,
                                 ImagePath = Path.Combine("Sprites", "ImportedSprites", fileName),
                                 ImageType = "Imported",
                                 DateAdded = DateTime.Now.ToString("yyyy-MM-dd")
@@ -122,7 +123,7 @@ namespace VarCoreStudio
                 {
                     foreach (string sourcePath in file.FileNames)
                     {
-                        string fileName = Path.GetFileName(sourcePath);
+                        string fileName = Path.GetFileNameWithoutExtension(sourcePath);
                         var images = ImageDBCreate.GetAllImages();
 
                         var existingImage = images.FirstOrDefault(image =>
@@ -156,6 +157,7 @@ namespace VarCoreStudio
         private void AssetLibUserControl_SizeChanged(object sender, EventArgs e)
         {
             ResizeControls();
+            this.Refresh();
         }
 
         private void ResizeControls()

@@ -57,7 +57,7 @@ namespace VarCoreStudio
         private void InitializeToolMenus()
         {
             var settings = new ToolStripMenuItem("&Settings");
-            menuStrip1.Items.Add(settings);
+            menuStrip.Items.Add(settings);
             var resolutionMenu = new ToolStripMenuItem("Canvas resolution");
             settings.DropDownItems.Add(resolutionMenu);
             foreach (Size size in CanvasResolutions)
@@ -65,7 +65,7 @@ namespace VarCoreStudio
                     () => SetResolution(size));
 
             var brushMenu = new ToolStripMenuItem("Brush");
-            menuStrip1.Items.Add(brushMenu);
+            menuStrip.Items.Add(brushMenu);
             brushMenu.DropDownItems.Add(bucketFill);
             var sizeMenu = new ToolStripMenuItem("Size");
             brushMenu.DropDownItems.Add(sizeMenu);
@@ -360,7 +360,7 @@ namespace VarCoreStudio
                 {
                     foreach (string sourcePath in file.FileNames)
                     {
-                        string fileName = Path.GetFileName(sourcePath);
+                        string fileName = Path.GetFileNameWithoutExtension(sourcePath);
                         var images = ImageDBCreate.GetAllImages();
 
                         var existingImage = images.FirstOrDefault(image =>
@@ -397,6 +397,7 @@ namespace VarCoreStudio
         private void SpriteCanvasUserControl_SizeChanged(object sender, EventArgs e)
         {
             ResizeControls();
+            this.Refresh();
         }
 
         private void ResizeControls()
@@ -405,8 +406,8 @@ namespace VarCoreStudio
             int h = this.ClientSize.Height;
 
             // MenuStrip Auto Resize
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Width = w;
+            menuStrip.Location = new Point(0, 0);
+            menuStrip.Width = w;
 
             // PictureBox Auto Resize
             int canvasW = Math.Max(100, ((w / 100) * 93));
@@ -415,7 +416,7 @@ namespace VarCoreStudio
             spriteCanvasPictureBox.Size = new Size(canvasW, canvasH);
             spriteCanvasPictureBox.Location = new Point(
                 Math.Max(0, (w - canvasW) / 2),
-                menuStrip1.Bottom + 2
+                menuStrip.Bottom + 2
             );
 
             // Position of Bottom Controls
