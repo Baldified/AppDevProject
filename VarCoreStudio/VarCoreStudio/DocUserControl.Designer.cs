@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DocUserControl));
             this.docRichTextBox = new System.Windows.Forms.RichTextBox();
+            this.userManualLink = new System.Windows.Forms.LinkLabel();
             this.SuspendLayout();
             // 
             // docRichTextBox
@@ -42,10 +43,23 @@
             this.docRichTextBox.TabIndex = 0;
             this.docRichTextBox.Text = resources.GetString("docRichTextBox.Text");
             // 
+            // userManualLink
+            // 
+            this.userManualLink.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.userManualLink.Location = new System.Drawing.Point(50, 473);
+            this.userManualLink.Name = "userManualLink";
+            this.userManualLink.Size = new System.Drawing.Size(585, 23);
+            this.userManualLink.TabIndex = 1;
+            this.userManualLink.TabStop = true;
+            this.userManualLink.Text = "Click here for more info";
+            this.userManualLink.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.userManualLink.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.userManualLink_LinkClicked);
+            // 
             // DocUserControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.userManualLink);
             this.Controls.Add(this.docRichTextBox);
             this.Name = "DocUserControl";
             this.Padding = new System.Windows.Forms.Padding(50, 25, 50, 50);
@@ -57,5 +71,6 @@
         #endregion
 
         private System.Windows.Forms.RichTextBox docRichTextBox;
+        private System.Windows.Forms.LinkLabel userManualLink;
     }
 }

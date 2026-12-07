@@ -35,5 +35,10 @@ namespace VarCoreStudio
             docRichTextBox.Size = new Size(w, marginH*60);
             docRichTextBox.Location = new Point(0, 0);
         }
+
+        private void userManualLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+
+        }
     }
 }
