@@ -29,6 +29,7 @@ namespace VarCoreStudio
             this.assetPanel = new System.Windows.Forms.Panel();
             this.assetLibUserControl = new AssetLibUserControl();
             this.docPanel = new System.Windows.Forms.Panel();
+            this.spriteConverter = new SpriteConverter();
             this.converterPanel = new System.Windows.Forms.Panel();
             this.audioPanel = new System.Windows.Forms.Panel();
             this.audioEditor1 = new AudioEditor();
@@ -108,6 +109,8 @@ namespace VarCoreStudio
             // 
             // converterPanel
             // 
+            this.spriteConverter.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.converterPanel.Controls.Add(this.spriteConverter);
             this.converterPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.converterPanel.Location = new System.Drawing.Point(390, 0);
             this.converterPanel.Name = "converterPanel";
@@ -238,6 +241,7 @@ namespace VarCoreStudio
         private System.Windows.Forms.Panel spriteCanvasPanel;
         private System.Windows.Forms.Panel assetPanel;
         private System.Windows.Forms.Panel docPanel;
+        private SpriteConverter spriteConverter;
         private System.Windows.Forms.Panel converterPanel;
         private System.Windows.Forms.Panel audioPanel;
         private System.Windows.Forms.Button docButton;

@@ -90,6 +90,12 @@
     </Compile>
     <Compile Include="ImageDBCreate.cs" />
     <Compile Include="ImageRecord.cs" />
+    <Compile Include="SpriteConverter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="SpriteConverter.Designer.cs">
+      <DependentUpon>SpriteConverter.cs</DependentUpon>
+    </Compile>
     <Compile Include="SpriteCanvasUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
