@@ -28,6 +28,7 @@ namespace VarCoreStudio
             this.assetPanel = new System.Windows.Forms.Panel();
             this.docPanel = new System.Windows.Forms.Panel();
             this.converterPanel = new System.Windows.Forms.Panel();
+            this.spriteConverter1 = new SpriteConverter();
             this.audioPanel = new System.Windows.Forms.Panel();
             this.docButton = new System.Windows.Forms.Button();
             this.converterButton = new System.Windows.Forms.Button();
@@ -62,6 +63,11 @@ namespace VarCoreStudio
             resources.ApplyResources(this.spriteCanvasPanel, "spriteCanvasPanel");
             this.spriteCanvasPanel.Name = "spriteCanvasPanel";
             // 
+            // spriteCanvasUserControl
+            // 
+            resources.ApplyResources(this.spriteCanvasUserControl, "spriteCanvasUserControl");
+            this.spriteCanvasUserControl.Name = "spriteCanvasUserControl";
+            // 
             // homePanel
             // 
             this.homePanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -69,12 +75,23 @@ namespace VarCoreStudio
             resources.ApplyResources(this.homePanel, "homePanel");
             this.homePanel.Name = "homePanel";
             // 
+            // homeUserControl
+            // 
+            this.homeUserControl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.homeUserControl, "homeUserControl");
+            this.homeUserControl.Name = "homeUserControl";
+            // 
             // assetPanel
             // 
             this.assetPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.assetPanel.Controls.Add(this.assetLibUserControl);
             resources.ApplyResources(this.assetPanel, "assetPanel");
             this.assetPanel.Name = "assetPanel";
+            // 
+            // assetLibUserControl
+            // 
+            resources.ApplyResources(this.assetLibUserControl, "assetLibUserControl");
+            this.assetLibUserControl.Name = "assetLibUserControl";
             // 
             // docPanel
             // 
@@ -89,12 +106,22 @@ namespace VarCoreStudio
             resources.ApplyResources(this.converterPanel, "converterPanel");
             this.converterPanel.Name = "converterPanel";
             // 
+            // spriteConverter1
+            // 
+            resources.ApplyResources(this.spriteConverter1, "spriteConverter1");
+            this.spriteConverter1.Name = "spriteConverter1";
+            // 
             // audioPanel
             // 
             this.audioPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.audioPanel.Controls.Add(this.audioEditor1);
             resources.ApplyResources(this.audioPanel, "audioPanel");
             this.audioPanel.Name = "audioPanel";
+            // 
+            // audioEditor1
+            // 
+            resources.ApplyResources(this.audioEditor1, "audioEditor1");
+            this.audioEditor1.Name = "audioEditor1";
             // 
             // docButton
             // 
