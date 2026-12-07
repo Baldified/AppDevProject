@@ -5,7 +5,6 @@ namespace VarCoreStudio
 {
     partial class ColorPaletteForm
     {
-        private ColorPalette palette;
         private Panel preview;
         private FlowLayoutPanel actions;
         private Button selectButton;
@@ -18,13 +17,9 @@ namespace VarCoreStudio
             this.actions = new System.Windows.Forms.FlowLayoutPanel();
             this.cancelButton = new System.Windows.Forms.Button();
             this.selectButton = new System.Windows.Forms.Button();
+            this.colorPalette1 = new ColorPalette();
             this.actions.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // palette
-            // 
-            resources.ApplyResources(this.palette, "palette");
-            this.palette.Name = "palette";
             // 
             // preview
             // 
@@ -43,22 +38,27 @@ namespace VarCoreStudio
             // 
             // cancelButton
             // 
-            resources.ApplyResources(this.cancelButton, "cancelButton");
             this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            resources.ApplyResources(this.cancelButton, "cancelButton");
             this.cancelButton.Name = "cancelButton";
             // 
             // selectButton
             // 
-            resources.ApplyResources(this.selectButton, "selectButton");
             this.selectButton.DialogResult = System.Windows.Forms.DialogResult.OK;
+            resources.ApplyResources(this.selectButton, "selectButton");
             this.selectButton.Name = "selectButton";
+            // 
+            // colorPalette1
+            // 
+            resources.ApplyResources(this.colorPalette1, "colorPalette1");
+            this.colorPalette1.Name = "colorPalette1";
             // 
             // ColorPaletteForm
             // 
             this.AcceptButton = this.selectButton;
-            resources.ApplyResources(this, "$this");
             this.CancelButton = this.cancelButton;
-            this.Controls.Add(this.palette);
+            resources.ApplyResources(this, "$this");
+            this.Controls.Add(this.colorPalette1);
             this.Controls.Add(this.actions);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -70,5 +70,7 @@ namespace VarCoreStudio
             this.PerformLayout();
 
         }
+
+        private ColorPalette colorPalette1;
     }
 }
