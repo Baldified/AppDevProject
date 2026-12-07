@@ -176,14 +176,8 @@
   <data name="fileNameLabel.Size" type="System.Drawing.Size, System.Drawing">
     <value>74, 18</value>
   </data>
-  <data name="&gt;&gt;menuStrip.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
   <data name="&gt;&gt;formatComboBox.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="formatLabel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>431, 383</value>
   </data>
   <data name="saveButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>69, 373</value>
@@ -193,6 +187,9 @@
   </data>
   <data name="&gt;&gt;removeButton.Parent" xml:space="preserve">
     <value>$this</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasPictureBox.Name" xml:space="preserve">
+    <value>spriteCanvasPictureBox</value>
   </data>
   <data name="&gt;&gt;fileNameLabel.ZOrder" xml:space="preserve">
     <value>5</value>
@@ -233,14 +230,11 @@
   <data name="&gt;&gt;saveButton.Name" xml:space="preserve">
     <value>saveButton</value>
   </data>
-  <data name="&gt;&gt;transparentBackgroundMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="menuStrip.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
   </data>
   <data name="&gt;&gt;menuStrip.Parent" xml:space="preserve">
     <value>$this</value>
-  </data>
-  <data name="whiteBackgroundMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>180, 22</value>
   </data>
   <data name="&gt;&gt;removeButton.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -256,6 +250,9 @@
   </data>
   <data name="fileNameLabel.Location" type="System.Drawing.Point, System.Drawing">
     <value>222, 383</value>
+  </data>
+  <data name="fileNameTextBox.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
   </data>
   <data name="&gt;&gt;fileNameTextBox.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -290,14 +287,17 @@
   <data name="fileNameTextBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>302, 382</value>
   </data>
-  <data name="&gt;&gt;fileNameLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;menuStrip.Name" xml:space="preserve">
+    <value>menuStrip</value>
   </data>
   <data name="colorToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>48, 20</value>
   </data>
   <data name="&gt;&gt;fileNameTextBox.Name" xml:space="preserve">
     <value>fileNameTextBox</value>
+  </data>
+  <data name="&gt;&gt;fileNameTextBox.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
   <data name="&gt;&gt;fileNameLabel.Parent" xml:space="preserve">
     <value>$this</value>
@@ -335,9 +335,6 @@
   <data name="&gt;&gt;formatLabel.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;spriteCanvasPictureBox.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
   <data name="menuStrip.Text" xml:space="preserve">
     <value>menuStrip1</value>
   </data>
@@ -362,8 +359,8 @@
   <data name="fileNameTextBox.Size" type="System.Drawing.Size, System.Drawing">
     <value>116, 20</value>
   </data>
-  <data name="&gt;&gt;spriteCanvasPictureBox.Name" xml:space="preserve">
-    <value>spriteCanvasPictureBox</value>
+  <data name="&gt;&gt;transparentBackgroundMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="saveButton.Text" xml:space="preserve">
     <value>Save</value>
@@ -374,20 +371,20 @@
   <data name="fileNameLabel.Text" xml:space="preserve">
     <value>File Name :</value>
   </data>
-  <data name="menuStrip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+  <data name="&gt;&gt;menuStrip.ZOrder" xml:space="preserve">
+    <value>8</value>
   </data>
-  <data name="&gt;&gt;fileNameTextBox.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="formatLabel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>431, 383</value>
   </data>
   <data name="removeButton.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
   </data>
-  <data name="&gt;&gt;menuStrip.Name" xml:space="preserve">
-    <value>menuStrip</value>
+  <data name="&gt;&gt;spriteCanvasPictureBox.ZOrder" xml:space="preserve">
+    <value>7</value>
   </data>
-  <data name="fileNameTextBox.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
+  <data name="whiteBackgroundMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>180, 22</value>
   </data>
   <data name="&gt;&gt;formatComboBox.Parent" xml:space="preserve">
     <value>$this</value>
@@ -416,6 +413,9 @@
   <data name="blackBackgroundMenuItem.Text" xml:space="preserve">
     <value>Black</value>
   </data>
+  <data name="&gt;&gt;fileNameLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
@@ -423,6 +423,6 @@
     <value>17, 17</value>
   </metadata>
   <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>es</value>
+    <value>en</value>
   </metadata>
 </root>
