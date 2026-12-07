@@ -27,6 +27,13 @@
       "ImagePath": "Sprites\\SavedSprites\\math.bmp",
       "ImageType": "Sprite",
       "DateAdded": "2026-12-06"
+    },
+    {
+      "ImageID": 5,
+      "ImageName": "heart",
+      "ImagePath": "Sprites\\SavedSprites\\heart.png",
+      "ImageType": "Sprite",
+      "DateAdded": "2026-12-06"
     }
   ]
 }
