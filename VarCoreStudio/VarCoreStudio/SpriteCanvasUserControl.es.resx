@@ -129,16 +129,25 @@
   <data name="clearButton.Text" xml:space="preserve">
     <value>Claro</value>
   </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="whiteBackgroundMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>142, 22</value>
+  </data>
   <data name="whiteBackgroundMenuItem.Text" xml:space="preserve">
     <value>Blanco</value>
+  </data>
+  <data name="blackBackgroundMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>142, 22</value>
   </data>
   <data name="blackBackgroundMenuItem.Text" xml:space="preserve">
     <value>Negro</value>
   </data>
+  <data name="transparentBackgroundMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>142, 22</value>
+  </data>
   <data name="transparentBackgroundMenuItem.Text" xml:space="preserve">
     <value>Transparente</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="backgroundToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>53, 20</value>
   </data>

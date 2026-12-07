@@ -117,4 +117,547 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="spriteCanvasUserControl.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="spriteCanvasUserControl.Size" type="System.Drawing.Size, System.Drawing">
+    <value>624, 415</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="spriteCanvasUserControl.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasUserControl.Name" xml:space="preserve">
+    <value>spriteCanvasUserControl</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasUserControl.Type" xml:space="preserve">
+    <value>VarCoreStudio.SpriteCanvasUserControl, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasUserControl.Parent" xml:space="preserve">
+    <value>spriteCanvasPanel</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasUserControl.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="spriteCanvasPanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>83, 0</value>
+  </data>
+  <data name="spriteCanvasPanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>98, 504</value>
+  </data>
+  <data name="spriteCanvasPanel.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasPanel.Name" xml:space="preserve">
+    <value>spriteCanvasPanel</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasPanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasPanel.Parent" xml:space="preserve">
+    <value>mainPanel</value>
+  </data>
+  <data name="&gt;&gt;spriteCanvasPanel.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="homeUserControl.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt</value>
+  </data>
+  <data name="homeUserControl.Location" type="System.Drawing.Point, System.Drawing">
+    <value>-1, -1</value>
+  </data>
+  <data name="homeUserControl.Size" type="System.Drawing.Size, System.Drawing">
+    <value>626, 504</value>
+  </data>
+  <data name="homeUserControl.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;homeUserControl.Name" xml:space="preserve">
+    <value>homeUserControl</value>
+  </data>
+  <data name="&gt;&gt;homeUserControl.Type" xml:space="preserve">
+    <value>VarCoreStudio.HomeUserControl, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;homeUserControl.Parent" xml:space="preserve">
+    <value>homePanel</value>
+  </data>
+  <data name="&gt;&gt;homeUserControl.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="homePanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 0</value>
+  </data>
+  <data name="homePanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>76, 504</value>
+  </data>
+  <data name="homePanel.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;homePanel.Name" xml:space="preserve">
+    <value>homePanel</value>
+  </data>
+  <data name="&gt;&gt;homePanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;homePanel.Parent" xml:space="preserve">
+    <value>mainPanel</value>
+  </data>
+  <data name="&gt;&gt;homePanel.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="assetLibUserControl.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="assetLibUserControl.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="assetLibUserControl.Size" type="System.Drawing.Size, System.Drawing">
+    <value>98, 501</value>
+  </data>
+  <data name="assetLibUserControl.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;assetLibUserControl.Name" xml:space="preserve">
+    <value>assetLibUserControl</value>
+  </data>
+  <data name="&gt;&gt;assetLibUserControl.Type" xml:space="preserve">
+    <value>VarCoreStudio.AssetLibUserControl, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;assetLibUserControl.Parent" xml:space="preserve">
+    <value>assetPanel</value>
+  </data>
+  <data name="&gt;&gt;assetLibUserControl.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="assetPanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>187, 1</value>
+  </data>
+  <data name="assetPanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 503</value>
+  </data>
+  <data name="assetPanel.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="&gt;&gt;assetPanel.Name" xml:space="preserve">
+    <value>assetPanel</value>
+  </data>
+  <data name="&gt;&gt;assetPanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;assetPanel.Parent" xml:space="preserve">
+    <value>mainPanel</value>
+  </data>
+  <data name="&gt;&gt;assetPanel.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="docPanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>496, 0</value>
+  </data>
+  <data name="docPanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 504</value>
+  </data>
+  <data name="docPanel.TabIndex" type="System.Int32, mscorlib">
+    <value>15</value>
+  </data>
+  <data name="&gt;&gt;docPanel.Name" xml:space="preserve">
+    <value>docPanel</value>
+  </data>
+  <data name="&gt;&gt;docPanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;docPanel.Parent" xml:space="preserve">
+    <value>mainPanel</value>
+  </data>
+  <data name="&gt;&gt;docPanel.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="spriteConverter1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="spriteConverter1.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>10, 10, 10, 10</value>
+  </data>
+  <data name="spriteConverter1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>625, 480</value>
+  </data>
+  <data name="spriteConverter1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;spriteConverter1.Name" xml:space="preserve">
+    <value>spriteConverter1</value>
+  </data>
+  <data name="&gt;&gt;spriteConverter1.Type" xml:space="preserve">
+    <value>VarCoreStudio.SpriteConverter, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;spriteConverter1.Parent" xml:space="preserve">
+    <value>converterPanel</value>
+  </data>
+  <data name="&gt;&gt;spriteConverter1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="converterPanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>390, 0</value>
+  </data>
+  <data name="converterPanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 504</value>
+  </data>
+  <data name="converterPanel.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;converterPanel.Name" xml:space="preserve">
+    <value>converterPanel</value>
+  </data>
+  <data name="&gt;&gt;converterPanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;converterPanel.Parent" xml:space="preserve">
+    <value>mainPanel</value>
+  </data>
+  <data name="&gt;&gt;converterPanel.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="audioEditor1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="audioEditor1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="audioEditor1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>89, 502</value>
+  </data>
+  <data name="audioEditor1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;audioEditor1.Name" xml:space="preserve">
+    <value>audioEditor1</value>
+  </data>
+  <data name="&gt;&gt;audioEditor1.Type" xml:space="preserve">
+    <value>VarCoreStudio.AudioEditor, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;audioEditor1.Parent" xml:space="preserve">
+    <value>audioPanel</value>
+  </data>
+  <data name="&gt;&gt;audioEditor1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="audioPanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>293, 0</value>
+  </data>
+  <data name="audioPanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>91, 504</value>
+  </data>
+  <data name="audioPanel.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;audioPanel.Name" xml:space="preserve">
+    <value>audioPanel</value>
+  </data>
+  <data name="&gt;&gt;audioPanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;audioPanel.Parent" xml:space="preserve">
+    <value>mainPanel</value>
+  </data>
+  <data name="&gt;&gt;audioPanel.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="docButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 228</value>
+  </data>
+  <data name="docButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 39</value>
+  </data>
+  <data name="docButton.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="docButton.Text" xml:space="preserve">
+    <value>Documentation</value>
+  </data>
+  <data name="&gt;&gt;docButton.Name" xml:space="preserve">
+    <value>docButton</value>
+  </data>
+  <data name="&gt;&gt;docButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;docButton.Parent" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;docButton.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="converterButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 183</value>
+  </data>
+  <data name="converterButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 39</value>
+  </data>
+  <data name="converterButton.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="converterButton.Text" xml:space="preserve">
+    <value>Sprite/Tilesheet Converter</value>
+  </data>
+  <data name="&gt;&gt;converterButton.Name" xml:space="preserve">
+    <value>converterButton</value>
+  </data>
+  <data name="&gt;&gt;converterButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;converterButton.Parent" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;converterButton.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="audioButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 138</value>
+  </data>
+  <data name="audioButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 39</value>
+  </data>
+  <data name="audioButton.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="audioButton.Text" xml:space="preserve">
+    <value>Audio Editor</value>
+  </data>
+  <data name="&gt;&gt;audioButton.Name" xml:space="preserve">
+    <value>audioButton</value>
+  </data>
+  <data name="&gt;&gt;audioButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;audioButton.Parent" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;audioButton.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="assetButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 93</value>
+  </data>
+  <data name="assetButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 39</value>
+  </data>
+  <data name="assetButton.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="assetButton.Text" xml:space="preserve">
+    <value>Asset Library</value>
+  </data>
+  <data name="&gt;&gt;assetButton.Name" xml:space="preserve">
+    <value>assetButton</value>
+  </data>
+  <data name="&gt;&gt;assetButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;assetButton.Parent" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;assetButton.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="spritesButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 48</value>
+  </data>
+  <data name="spritesButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 39</value>
+  </data>
+  <data name="spritesButton.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="spritesButton.Text" xml:space="preserve">
+    <value>Sprites Canvas</value>
+  </data>
+  <data name="&gt;&gt;spritesButton.Name" xml:space="preserve">
+    <value>spritesButton</value>
+  </data>
+  <data name="&gt;&gt;spritesButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;spritesButton.Parent" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;spritesButton.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="homeButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 3</value>
+  </data>
+  <data name="homeButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 39</value>
+  </data>
+  <data name="homeButton.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="homeButton.Text" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="&gt;&gt;homeButton.Name" xml:space="preserve">
+    <value>homeButton</value>
+  </data>
+  <data name="&gt;&gt;homeButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;homeButton.Parent" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;homeButton.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="tabPanel.AutoScroll" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="languageLabel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 284</value>
+  </data>
+  <data name="languageLabel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 23</value>
+  </data>
+  <data name="languageLabel.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="languageLabel.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="languageLabel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>BottomCenter</value>
+  </data>
+  <data name="&gt;&gt;languageLabel.Name" xml:space="preserve">
+    <value>languageLabel</value>
+  </data>
+  <data name="&gt;&gt;languageLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;languageLabel.Parent" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;languageLabel.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="languageComboBox.Items" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="languageComboBox.Items1" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="languageComboBox.Items2" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="languageComboBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 303</value>
+  </data>
+  <data name="languageComboBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>72, 21</value>
+  </data>
+  <data name="languageComboBox.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;languageComboBox.Name" xml:space="preserve">
+    <value>languageComboBox</value>
+  </data>
+  <data name="&gt;&gt;languageComboBox.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;languageComboBox.Parent" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;languageComboBox.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="tabPanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 1</value>
+  </data>
+  <data name="tabPanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 504</value>
+  </data>
+  <data name="tabPanel.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="&gt;&gt;tabPanel.Name" xml:space="preserve">
+    <value>tabPanel</value>
+  </data>
+  <data name="&gt;&gt;tabPanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabPanel.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;tabPanel.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="mainPanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>96, 1</value>
+  </data>
+  <data name="mainPanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>644, 504</value>
+  </data>
+  <data name="mainPanel.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
+  </data>
+  <data name="&gt;&gt;mainPanel.Name" xml:space="preserve">
+    <value>mainPanel</value>
+  </data>
+  <data name="&gt;&gt;mainPanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mainPanel.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;mainPanel.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt</value>
+  </data>
+  <data name="object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>-1, -1</value>
+  </data>
+  <data name="object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>650, 503</value>
+  </data>
+  <data name="object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Name" xml:space="preserve">
+    <value>object_a772e2e2_83eb_4d99_b6b4_711e062d4da1</value>
+  </data>
+  <data name="&gt;&gt;object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Type" xml:space="preserve">
+    <value>VarCoreStudio.HomeUserControl, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt</value>
+  </data>
+  <data name="object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Location" type="System.Drawing.Point, System.Drawing">
+    <value>-1, -1</value>
+  </data>
+  <data name="object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Size" type="System.Drawing.Size, System.Drawing">
+    <value>650, 503</value>
+  </data>
+  <data name="object_0c5900d7_5e34_45b9_ae16_66a4779e504e.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Name" xml:space="preserve">
+    <value>object_0c5900d7_5e34_45b9_ae16_66a4779e504e</value>
+  </data>
+  <data name="&gt;&gt;object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Type" xml:space="preserve">
+    <value>VarCoreStudio.HomeUserControl, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>en</value>
+  </metadata>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>736, 505</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>VarCoreStudio</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>
