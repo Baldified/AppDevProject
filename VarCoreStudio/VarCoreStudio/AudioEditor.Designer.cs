@@ -36,7 +36,6 @@ namespace VarCoreStudio
             // 
             // layout
             // 
-            this.layout.AutoSize = true;
             this.layout.ColumnCount = 2;
             this.layout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.layout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -49,7 +48,8 @@ namespace VarCoreStudio
             this.layout.Controls.Add(this.end, 1, 3);
             this.layout.Controls.Add(this.play, 0, 4);
             this.layout.Controls.Add(this.export, 1, 4);
-            this.layout.Dock = System.Windows.Forms.DockStyle.Top;
+            this.layout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.layout.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize;
             this.layout.Location = new System.Drawing.Point(0, 0);
             this.layout.Name = "layout";
             this.layout.Padding = new System.Windows.Forms.Padding(12);
@@ -59,7 +59,7 @@ namespace VarCoreStudio
             this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layout.Size = new System.Drawing.Size(625, 240);
+            this.layout.Size = new System.Drawing.Size(625, 481);
             this.layout.TabIndex = 0;
             // 
             // open
@@ -93,9 +93,9 @@ namespace VarCoreStudio
             this.waveform.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.waveform.TabIndex = 2;
             this.waveform.TabStop = false;
-            this.waveform.MouseDown += new MouseEventHandler(this.BeginSeek);
-            this.waveform.MouseMove += new MouseEventHandler(this.DragSeek);
-            this.waveform.MouseUp += new MouseEventHandler(this.EndSeek);
+            this.waveform.MouseDown += new System.Windows.Forms.MouseEventHandler(this.BeginSeek);
+            this.waveform.MouseMove += new System.Windows.Forms.MouseEventHandler(this.DragSeek);
+            this.waveform.MouseUp += new System.Windows.Forms.MouseEventHandler(this.EndSeek);
             // 
             // startLabel
             // 
@@ -184,7 +184,6 @@ namespace VarCoreStudio
             ((System.ComponentModel.ISupportInitialize)(this.start)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.end)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
     }
