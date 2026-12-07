@@ -24,12 +24,16 @@ namespace VarCoreStudio
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VarCoreStudio));
             this.spriteCanvasPanel = new System.Windows.Forms.Panel();
+            this.spriteCanvasUserControl = new SpriteCanvasUserControl();
             this.homePanel = new System.Windows.Forms.Panel();
+            this.homeUserControl = new HomeUserControl();
             this.assetPanel = new System.Windows.Forms.Panel();
+            this.assetLibUserControl = new AssetLibUserControl();
             this.docPanel = new System.Windows.Forms.Panel();
             this.converterPanel = new System.Windows.Forms.Panel();
             this.spriteConverter1 = new SpriteConverter();
             this.audioPanel = new System.Windows.Forms.Panel();
+            this.audioEditor1 = new AudioEditor();
             this.docButton = new System.Windows.Forms.Button();
             this.converterButton = new System.Windows.Forms.Button();
             this.audioButton = new System.Windows.Forms.Button();
@@ -40,16 +44,13 @@ namespace VarCoreStudio
             this.languageLabel = new System.Windows.Forms.Label();
             this.languageComboBox = new System.Windows.Forms.ComboBox();
             this.mainPanel = new System.Windows.Forms.Panel();
-            this.homeUserControl = new HomeUserControl();
-            this.spriteCanvasUserControl = new SpriteCanvasUserControl();
-            this.spriteConverter1 = new SpriteConverter();
-            this.audioEditor1 = new AudioEditor();
-            this.assetLibUserControl = new AssetLibUserControl();
             this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1 = new HomeUserControl();
             this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e = new HomeUserControl();
+            this.docUserControl1 = new DocUserControl();
             this.spriteCanvasPanel.SuspendLayout();
             this.homePanel.SuspendLayout();
             this.assetPanel.SuspendLayout();
+            this.docPanel.SuspendLayout();
             this.converterPanel.SuspendLayout();
             this.audioPanel.SuspendLayout();
             this.tabPanel.SuspendLayout();
@@ -96,6 +97,7 @@ namespace VarCoreStudio
             // docPanel
             // 
             this.docPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.docPanel.Controls.Add(this.docUserControl1);
             resources.ApplyResources(this.docPanel, "docPanel");
             this.docPanel.Name = "docPanel";
             // 
@@ -206,32 +208,6 @@ namespace VarCoreStudio
             resources.ApplyResources(this.mainPanel, "mainPanel");
             this.mainPanel.Name = "mainPanel";
             // 
-            // homeUserControl
-            // 
-            this.homeUserControl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            resources.ApplyResources(this.homeUserControl, "homeUserControl");
-            this.homeUserControl.Name = "homeUserControl";
-            // 
-            // spriteCanvasUserControl
-            // 
-            resources.ApplyResources(this.spriteCanvasUserControl, "spriteCanvasUserControl");
-            this.spriteCanvasUserControl.Name = "spriteCanvasUserControl";
-            // 
-            // spriteConverter1
-            // 
-            resources.ApplyResources(this.spriteConverter1, "spriteConverter1");
-            this.spriteConverter1.Name = "spriteConverter1";
-            // 
-            // audioEditor1
-            // 
-            resources.ApplyResources(this.audioEditor1, "audioEditor1");
-            this.audioEditor1.Name = "audioEditor1";
-            // 
-            // assetLibUserControl
-            // 
-            resources.ApplyResources(this.assetLibUserControl, "assetLibUserControl");
-            this.assetLibUserControl.Name = "assetLibUserControl";
-            // 
             // object_a772e2e2_83eb_4d99_b6b4_711e062d4da1
             // 
             this.object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -244,6 +220,11 @@ namespace VarCoreStudio
             resources.ApplyResources(this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e, "object_0c5900d7_5e34_45b9_ae16_66a4779e504e");
             this.object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Name = "object_0c5900d7_5e34_45b9_ae16_66a4779e504e";
             // 
+            // docUserControl1
+            // 
+            resources.ApplyResources(this.docUserControl1, "docUserControl1");
+            this.docUserControl1.Name = "docUserControl1";
+            // 
             // VarCoreStudio
             // 
             resources.ApplyResources(this, "$this");
@@ -255,6 +236,7 @@ namespace VarCoreStudio
             this.spriteCanvasPanel.ResumeLayout(false);
             this.homePanel.ResumeLayout(false);
             this.assetPanel.ResumeLayout(false);
+            this.docPanel.ResumeLayout(false);
             this.converterPanel.ResumeLayout(false);
             this.audioPanel.ResumeLayout(false);
             this.tabPanel.ResumeLayout(false);
@@ -286,6 +268,6 @@ namespace VarCoreStudio
         private HomeUserControl object_0c5900d7_5e34_45b9_ae16_66a4779e504e;
         private System.Windows.Forms.Label languageLabel;
         private SpriteConverter spriteConverter1;
+        private DocUserControl docUserControl1;
     }
 }
-

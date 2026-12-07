@@ -252,6 +252,30 @@
   <data name="&gt;&gt;assetPanel.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
+  <data name="docUserControl1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="docUserControl1.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>60, 10, 60, 50</value>
+  </data>
+  <data name="docUserControl1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>685, 546</value>
+  </data>
+  <data name="docUserControl1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;docUserControl1.Name" xml:space="preserve">
+    <value>docUserControl1</value>
+  </data>
+  <data name="&gt;&gt;docUserControl1.Type" xml:space="preserve">
+    <value>VarCoreStudio.DocUserControl, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;docUserControl1.Parent" xml:space="preserve">
+    <value>docPanel</value>
+  </data>
+  <data name="&gt;&gt;docUserControl1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="docPanel.Location" type="System.Drawing.Point, System.Drawing">
     <value>496, 0</value>
   </data>

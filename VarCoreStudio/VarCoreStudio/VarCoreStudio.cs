@@ -141,6 +141,7 @@ namespace VarCoreStudio
             homeUserControl.Size = mainPanel.ClientSize;
             spriteCanvasUserControl.Size = mainPanel.ClientSize;
             assetLibUserControl.Size = mainPanel.ClientSize;
+            docUserControl1.Size = mainPanel.ClientSize;
         }
 
         private void languageComboBox_SelectedIndexChanged(object sender, EventArgs e)

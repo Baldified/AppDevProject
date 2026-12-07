@@ -96,6 +96,12 @@
     <EmbeddedResource Include="ColorPalette.resx">
       <DependentUpon>ColorPalette.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Include="DocUserControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DocUserControl.Designer.cs">
+      <DependentUpon>DocUserControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="HomeUserControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -135,6 +141,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ColorPaletteForm.resx">
       <DependentUpon>ColorPaletteForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DocUserControl.resx">
+      <DependentUpon>DocUserControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="HomeUserControl.en.resx">
       <DependentUpon>HomeUserControl.cs</DependentUpon>
