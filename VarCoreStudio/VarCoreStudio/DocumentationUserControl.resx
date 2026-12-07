@@ -112,12 +112,12 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="richTextBox1.Text" xml:space="preserve">
+  <data name="docRichTextBox.Text" xml:space="preserve">
     <value>As the VCS is a game development toolkit designed to simplify the creation and management of game assets, its main features will focus on providing developers with tools for creating, editing, converting, and organizing assets. These features are: 
 
 SPRITE CANVAS: This tool will allow users to create and edit 2D graphical assets, such as sprites, textures, and tiles. The canvas will provide drawing tools, color selection, and other editing options. Users will also be able to create multiple frames for animations and export their work as image files. 

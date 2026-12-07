@@ -29,32 +29,48 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DocumentationUserControl));
-            this.richTextBox1 = new System.Windows.Forms.RichTextBox();
+            this.docRichTextBox = new System.Windows.Forms.RichTextBox();
+            this.userManualLinkLabel = new System.Windows.Forms.LinkLabel();
             this.SuspendLayout();
             // 
-            // richTextBox1
+            // docRichTextBox
             // 
-            this.richTextBox1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.richTextBox1.Location = new System.Drawing.Point(50, 50);
-            this.richTextBox1.Name = "richTextBox1";
-            this.richTextBox1.Size = new System.Drawing.Size(508, 212);
-            this.richTextBox1.TabIndex = 1;
-            this.richTextBox1.Text = resources.GetString("richTextBox1.Text");
+            this.docRichTextBox.Dock = System.Windows.Forms.DockStyle.Top;
+            this.docRichTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.docRichTextBox.Location = new System.Drawing.Point(50, 25);
+            this.docRichTextBox.Name = "docRichTextBox";
+            this.docRichTextBox.Size = new System.Drawing.Size(508, 247);
+            this.docRichTextBox.TabIndex = 1;
+            this.docRichTextBox.Text = resources.GetString("docRichTextBox.Text");
+            // 
+            // userManualLinkLabel
+            // 
+            this.userManualLinkLabel.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.userManualLinkLabel.Location = new System.Drawing.Point(50, 383);
+            this.userManualLinkLabel.Name = "userManualLinkLabel";
+            this.userManualLinkLabel.Size = new System.Drawing.Size(508, 35);
+            this.userManualLinkLabel.TabIndex = 2;
+            this.userManualLinkLabel.TabStop = true;
+            this.userManualLinkLabel.Text = "Click here for more info";
+            this.userManualLinkLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // DocumentationUserControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.richTextBox1);
+            this.Controls.Add(this.userManualLinkLabel);
+            this.Controls.Add(this.docRichTextBox);
             this.Name = "DocumentationUserControl";
-            this.Padding = new System.Windows.Forms.Padding(50);
+            this.Padding = new System.Windows.Forms.Padding(50, 25, 50, 25);
             this.Size = new System.Drawing.Size(608, 443);
+            this.SizeChanged += new System.EventHandler(this.DocumentationUserControl_SizeChanged);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.RichTextBox richTextBox1;
+        private System.Windows.Forms.RichTextBox docRichTextBox;
+        private System.Windows.Forms.LinkLabel userManualLinkLabel;
     }
 }
