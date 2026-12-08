@@ -79,7 +79,7 @@ namespace VarCoreStudio
         private void ResizeControls()
         {
             // Tab Panel Auto Resize
-            int tabPanelSize = this.ClientSize.Width / 10;
+            int tabPanelSize = (this.ClientSize.Width / 100) * 15;
             tabPanel.Size = new Size(tabPanelSize + 10, this.ClientSize.Height);
             tabPanel.Location = new Point(0, 0);
 

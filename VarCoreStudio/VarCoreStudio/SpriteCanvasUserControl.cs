@@ -455,7 +455,7 @@ namespace VarCoreStudio
             );
 
             // File Name TextBox
-            int textBoxW = Math.Max(70, ((w / 100) * 22));
+            int textBoxW = Math.Max(70, ((w / 100) * 15));
 
             fileNameTextBox.Width = textBoxW;
 

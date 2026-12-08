@@ -35,35 +35,23 @@
             // 
             // docRichTextBox
             // 
-            this.docRichTextBox.Dock = System.Windows.Forms.DockStyle.Top;
-            this.docRichTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.docRichTextBox.Location = new System.Drawing.Point(50, 25);
+            resources.ApplyResources(this.docRichTextBox, "docRichTextBox");
             this.docRichTextBox.Name = "docRichTextBox";
-            this.docRichTextBox.Size = new System.Drawing.Size(585, 332);
-            this.docRichTextBox.TabIndex = 0;
-            this.docRichTextBox.Text = resources.GetString("docRichTextBox.Text");
             // 
             // userManualLink
             // 
-            this.userManualLink.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.userManualLink.Location = new System.Drawing.Point(50, 473);
+            resources.ApplyResources(this.userManualLink, "userManualLink");
             this.userManualLink.Name = "userManualLink";
-            this.userManualLink.Size = new System.Drawing.Size(585, 23);
-            this.userManualLink.TabIndex = 1;
             this.userManualLink.TabStop = true;
-            this.userManualLink.Text = "Click here for more info";
-            this.userManualLink.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             this.userManualLink.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.userManualLink_LinkClicked);
             // 
             // DocUserControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.userManualLink);
             this.Controls.Add(this.docRichTextBox);
             this.Name = "DocUserControl";
-            this.Padding = new System.Windows.Forms.Padding(50, 25, 50, 50);
-            this.Size = new System.Drawing.Size(685, 546);
             this.ResumeLayout(false);
 
         }

@@ -135,17 +135,7 @@
   <data name="homeButton.Text" xml:space="preserve">
     <value>Inicio</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 8.25pt</value>
-  </data>
-  <data name="object_a772e2e2_83eb_4d99_b6b4_711e062d4da1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>650, 503</value>
-  </data>
-  <data name="object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 8.25pt</value>
-  </data>
-  <data name="object_0c5900d7_5e34_45b9_ae16_66a4779e504e.Size" type="System.Drawing.Size, System.Drawing">
-    <value>650, 503</value>
+  <data name="languageLabel.Text" xml:space="preserve">
+    <value>Idioma</value>
   </data>
 </root>

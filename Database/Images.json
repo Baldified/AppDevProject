@@ -1,13 +1,6 @@
 {
   "Images": [
     {
-      "ImageID": 1,
-      "ImageName": "eye",
-      "ImagePath": "Sprites\\SavedSprites\\eye.png",
-      "ImageType": "Sprite",
-      "DateAdded": "2026-12-06"
-    },
-    {
       "ImageID": 2,
       "ImageName": "test",
       "ImagePath": "Sprites\\SavedSprites\\test.png",
@@ -34,6 +27,27 @@
       "ImagePath": "Sprites\\SavedSprites\\heart.png",
       "ImageType": "Sprite",
       "DateAdded": "2026-12-06"
+    },
+    {
+      "ImageID": 6,
+      "ImageName": "trees",
+      "ImagePath": "Sprites\\SavedSprites\\trees.png",
+      "ImageType": "Sprite",
+      "DateAdded": "2026-12-07"
+    },
+    {
+      "ImageID": 7,
+      "ImageName": "test1",
+      "ImagePath": "Sprites\\SavedSprites\\test1.jpeg",
+      "ImageType": "Sprite",
+      "DateAdded": "2026-12-07"
+    },
+    {
+      "ImageID": 8,
+      "ImageName": "dasfas",
+      "ImagePath": "Sprites\\SavedSprites\\dasfas.png",
+      "ImageType": "Sprite",
+      "DateAdded": "2026-12-07"
     }
   ]
 }

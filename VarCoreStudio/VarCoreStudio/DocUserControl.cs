@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -39,7 +40,18 @@ namespace VarCoreStudio
 
         private void userManualLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            string userManual = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "USERMANUAL.pdf");
+            string language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            string suffix = "";
+
+            if (language == "en")
+                suffix = "_en";
+            else if (language == "es")
+                suffix = "_es";
+            else if (CultureInfo.CurrentUICulture.Name == "fr-CA")
+                suffix = "_fr-CA";
+
+            string fileName = $"USERMANUAL{suffix}.pdf";
+            string userManual = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
 
             if (File.Exists(userManual))
             {
@@ -55,7 +67,7 @@ namespace VarCoreStudio
             }
             else
             {
-                MessageBox.Show("USERMANUAL.pdf not found!");
+                MessageBox.Show($"{fileName} not found!");
             }
         }
     }

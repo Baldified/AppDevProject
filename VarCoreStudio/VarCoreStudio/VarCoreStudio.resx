@@ -119,10 +119,10 @@
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="spriteCanvasUserControl.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>-1, 0</value>
   </data>
   <data name="spriteCanvasUserControl.Size" type="System.Drawing.Size, System.Drawing">
-    <value>624, 415</value>
+    <value>625, 540</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="spriteCanvasUserControl.TabIndex" type="System.Int32, mscorlib">
@@ -144,7 +144,7 @@
     <value>83, 0</value>
   </data>
   <data name="spriteCanvasPanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>98, 504</value>
+    <value>98, 541</value>
   </data>
   <data name="spriteCanvasPanel.TabIndex" type="System.Int32, mscorlib">
     <value>17</value>
@@ -168,7 +168,7 @@
     <value>-1, -1</value>
   </data>
   <data name="homeUserControl.Size" type="System.Drawing.Size, System.Drawing">
-    <value>626, 504</value>
+    <value>626, 541</value>
   </data>
   <data name="homeUserControl.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -189,7 +189,7 @@
     <value>1, 0</value>
   </data>
   <data name="homePanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>76, 504</value>
+    <value>76, 541</value>
   </data>
   <data name="homePanel.TabIndex" type="System.Int32, mscorlib">
     <value>18</value>
@@ -206,15 +206,11 @@
   <data name="&gt;&gt;homePanel.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="assetLibUserControl.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
   <data name="assetLibUserControl.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
   <data name="assetLibUserControl.Size" type="System.Drawing.Size, System.Drawing">
-    <value>98, 501</value>
+    <value>615, 539</value>
   </data>
   <data name="assetLibUserControl.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -235,7 +231,7 @@
     <value>187, 1</value>
   </data>
   <data name="assetPanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 503</value>
+    <value>100, 540</value>
   </data>
   <data name="assetPanel.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -253,13 +249,14 @@
     <value>5</value>
   </data>
   <data name="docUserControl1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>-1, 0</value>
   </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="docUserControl1.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>60, 10, 60, 50</value>
   </data>
   <data name="docUserControl1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>685, 546</value>
+    <value>686, 540</value>
   </data>
   <data name="docUserControl1.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -280,7 +277,7 @@
     <value>496, 0</value>
   </data>
   <data name="docPanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 504</value>
+    <value>107, 541</value>
   </data>
   <data name="docPanel.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -298,13 +295,13 @@
     <value>4</value>
   </data>
   <data name="spriteConverter1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>-1, 0</value>
   </data>
   <data name="spriteConverter1.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>10, 10, 10, 10</value>
   </data>
   <data name="spriteConverter1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>625, 480</value>
+    <value>626, 540</value>
   </data>
   <data name="spriteConverter1.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -325,7 +322,7 @@
     <value>390, 0</value>
   </data>
   <data name="converterPanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 504</value>
+    <value>100, 541</value>
   </data>
   <data name="converterPanel.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -342,35 +339,32 @@
   <data name="&gt;&gt;converterPanel.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="audioEditor1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="audioEditor1.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="audioEditor2.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
-  <data name="audioEditor1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>89, 502</value>
+  <data name="audioEditor2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>625, 481</value>
   </data>
-  <data name="audioEditor1.TabIndex" type="System.Int32, mscorlib">
+  <data name="audioEditor2.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="&gt;&gt;audioEditor1.Name" xml:space="preserve">
-    <value>audioEditor1</value>
+  <data name="&gt;&gt;audioEditor2.Name" xml:space="preserve">
+    <value>audioEditor2</value>
   </data>
-  <data name="&gt;&gt;audioEditor1.Type" xml:space="preserve">
+  <data name="&gt;&gt;audioEditor2.Type" xml:space="preserve">
     <value>VarCoreStudio.AudioEditor, VarCoreStudio, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;audioEditor1.Parent" xml:space="preserve">
+  <data name="&gt;&gt;audioEditor2.Parent" xml:space="preserve">
     <value>audioPanel</value>
   </data>
-  <data name="&gt;&gt;audioEditor1.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;audioEditor2.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="audioPanel.Location" type="System.Drawing.Point, System.Drawing">
     <value>293, 0</value>
   </data>
   <data name="audioPanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>91, 504</value>
+    <value>91, 541</value>
   </data>
   <data name="audioPanel.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -386,6 +380,9 @@
   </data>
   <data name="&gt;&gt;audioPanel.ZOrder" xml:space="preserve">
     <value>3</value>
+  </data>
+  <data name="docButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
   </data>
   <data name="docButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 228</value>
@@ -411,6 +408,9 @@
   <data name="&gt;&gt;docButton.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
+  <data name="converterButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
   <data name="converterButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 183</value>
   </data>
@@ -434,6 +434,9 @@
   </data>
   <data name="&gt;&gt;converterButton.ZOrder" xml:space="preserve">
     <value>6</value>
+  </data>
+  <data name="audioButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
   </data>
   <data name="audioButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 138</value>
@@ -459,6 +462,9 @@
   <data name="&gt;&gt;audioButton.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
+  <data name="assetButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
   <data name="assetButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 93</value>
   </data>
@@ -483,6 +489,9 @@
   <data name="&gt;&gt;assetButton.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
+  <data name="spritesButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
   <data name="spritesButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 48</value>
   </data>
@@ -506,6 +515,9 @@
   </data>
   <data name="&gt;&gt;spritesButton.ZOrder" xml:space="preserve">
     <value>3</value>
+  </data>
+  <data name="homeButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
   </data>
   <data name="homeButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 3</value>
@@ -533,6 +545,9 @@
   </data>
   <data name="tabPanel.AutoScroll" type="System.Boolean, mscorlib">
     <value>True</value>
+  </data>
+  <data name="languageLabel.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
   </data>
   <data name="languageLabel.Location" type="System.Drawing.Point, System.Drawing">
     <value>11, 284</value>
@@ -591,11 +606,14 @@
   <data name="&gt;&gt;languageComboBox.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="tabPanel.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
   <data name="tabPanel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>2, 1</value>
+    <value>0, 0</value>
   </data>
   <data name="tabPanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 504</value>
+    <value>90, 542</value>
   </data>
   <data name="tabPanel.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -612,11 +630,14 @@
   <data name="&gt;&gt;tabPanel.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="mainPanel.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
   <data name="mainPanel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>96, 1</value>
+    <value>90, 0</value>
   </data>
   <data name="mainPanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>644, 504</value>
+    <value>847, 542</value>
   </data>
   <data name="mainPanel.TabIndex" type="System.Int32, mscorlib">
     <value>20</value>
@@ -673,7 +694,7 @@
     <value>True</value>
   </metadata>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>736, 505</value>
+    <value>937, 542</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>VarCoreStudio</value>
