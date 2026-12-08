@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -56,18 +57,54 @@ namespace VarCoreStudio
 
         private void InitializeToolMenus()
         {
-            var settings = new ToolStripMenuItem("&Settings");
+            string language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            string settingsName = "";
+            string resolutions = "";
+            string brush = "";
+            string bucket = "";
+            string newsize = "";
+
+
+            if (language == "en")
+            {
+                settingsName = "&Settings";
+                resolutions = "Canvas resolutions";
+                brush = "Brush";
+                bucket = "Bucket Fill";
+                newsize = "Size";
+            }
+            else if (language == "es")
+            {
+                settingsName = "&Configuración";
+                resolutions = "Resoluciones del lienzo";
+                brush = "Pincel";
+                bucket = "Relleno";
+                newsize = "Tamaño";
+            }
+
+            else if (CultureInfo.CurrentUICulture.Name == "fr-CA")
+            {
+                settingsName = "&Paramètres";
+                resolutions = "Résolutions de la zone de dessin";
+                brush = "Pinceau";
+                bucket = "Remplissage";
+                newsize = "Taille";
+            }
+
+
+            var settings = new ToolStripMenuItem(settingsName);
             menuStrip.Items.Add(settings);
-            var resolutionMenu = new ToolStripMenuItem("Canvas resolution");
+            var resolutionMenu = new ToolStripMenuItem(resolutions);
             settings.DropDownItems.Add(resolutionMenu);
             foreach (Size size in CanvasResolutions)
                 AddChoice(resolutionMenu, $"{size.Width} × {size.Height}", size == drawing.Size,
                     () => SetResolution(size));
 
-            var brushMenu = new ToolStripMenuItem("Brush");
+            var brushMenu = new ToolStripMenuItem(brush);
             menuStrip.Items.Add(brushMenu);
             brushMenu.DropDownItems.Add(bucketFill);
-            var sizeMenu = new ToolStripMenuItem("Size");
+            brushMenu.Text = bucket;
+            var sizeMenu = new ToolStripMenuItem(newsize);
             brushMenu.DropDownItems.Add(sizeMenu);
             foreach (int size in BrushSizes)
                 AddChoice(sizeMenu, $"{size} px", size == brushSize, () => brushSize = size);
