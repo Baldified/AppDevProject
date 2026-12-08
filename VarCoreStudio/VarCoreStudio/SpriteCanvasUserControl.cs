@@ -281,12 +281,12 @@ namespace VarCoreStudio
 
             using (SaveFileDialog saveFile = new SaveFileDialog())
             {
-                saveFile.InitialDirectory = Path.Combine(ImageDBCreate.GetSpritesFolder(), "SavedSprites");
+                saveFile.InitialDirectory = ImageDBCreate.GetSpritesFolder();
                 saveFile.FileName = fileName + $".{format.ToString().ToLower()}";
 
                 if (saveFile.ShowDialog() == DialogResult.OK)
                 {
-                    string folder = Path.Combine(ImageDBCreate.GetSpritesFolder(), "SavedSprites");
+                    string folder = ImageDBCreate.GetSpritesFolder();
                     Directory.CreateDirectory(folder);
 
                     string destinationPath = existingImage != null 
@@ -300,7 +300,7 @@ namespace VarCoreStudio
                         ImageDBCreate.AddImage(new ImageRecord
                         {
                             ImageName = fileName,
-                            ImagePath = Path.Combine("Sprites", "SavedSprites", Path.GetFileName(destinationPath)),
+                            ImagePath = Path.Combine("Sprites", Path.GetFileName(destinationPath)),
                             ImageType = "Sprite",
                             DateAdded = DateTime.Now.ToString("yyyy-MM-dd")
                         });

@@ -38,8 +38,6 @@ namespace VarCoreStudio
 
             Directory.CreateDirectory(databaseFolder);
             Directory.CreateDirectory(spritesFolder);
-            Directory.CreateDirectory(Path.Combine(spritesFolder, "ImportedSprites"));
-            Directory.CreateDirectory(Path.Combine(spritesFolder, "SavedSprites"));
             dbPath = Path.Combine(databaseFolder, "Images.json");
 
             if (!File.Exists(dbPath))

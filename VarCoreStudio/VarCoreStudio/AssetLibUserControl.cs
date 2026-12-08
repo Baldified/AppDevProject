@@ -41,12 +41,12 @@ namespace VarCoreStudio
 
                         ImageRecord existingImage = images.FirstOrDefault(image =>
                             image.ImageName.Equals(fileName, StringComparison.OrdinalIgnoreCase)
-                            && image.ImageType == "Imported");
+                            && image.ImageType == "Sprite");
 
                         if (existingImage != null && !BGWarning())
                             continue;
 
-                        string folder = Path.Combine(ImageDBCreate.GetSpritesFolder(), "ImportedSprites");
+                        string folder = ImageDBCreate.GetSpritesFolder();
                         Directory.CreateDirectory(folder);
 
                         string destinationPath = existingImage != null
@@ -63,8 +63,8 @@ namespace VarCoreStudio
                             ImageDBCreate.AddImage(new ImageRecord
                             {
                                 ImageName = fileNameWithoutExtension,
-                                ImagePath = Path.Combine("Sprites", "ImportedSprites", fileName),
-                                ImageType = "Imported",
+                                ImagePath = Path.Combine("Sprites", fileName),
+                                ImageType = "Sprite",
                                 DateAdded = DateTime.Now.ToString("yyyy-MM-dd")
                             });
                         }
@@ -83,7 +83,7 @@ namespace VarCoreStudio
         {
             using (OpenFileDialog file = new OpenFileDialog())
             {
-                file.InitialDirectory = Path.Combine(ImageDBCreate.GetSpritesFolder(), "ImportedSprites");
+                file.InitialDirectory = ImageDBCreate.GetSpritesFolder();
                 file.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
 
                 if (file.ShowDialog() == DialogResult.OK)
@@ -115,7 +115,7 @@ namespace VarCoreStudio
         {
             using (OpenFileDialog file = new OpenFileDialog())
             {
-                file.InitialDirectory = Path.Combine(ImageDBCreate.GetSpritesFolder(), "ImportedSprites");
+                file.InitialDirectory = ImageDBCreate.GetSpritesFolder();
                 file.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
                 file.Multiselect = true;
 
@@ -128,7 +128,7 @@ namespace VarCoreStudio
 
                         var existingImage = images.FirstOrDefault(image =>
                             image.ImageName.Equals(fileName, StringComparison.OrdinalIgnoreCase)
-                            && image.ImageType == "Imported");
+                            && image.ImageType == "Sprite");
 
                         if (existingImage != null)
                         {
