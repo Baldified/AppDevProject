@@ -17,6 +17,24 @@ namespace VarCoreStudio
         public VarCoreStudio()
         {
             InitializeComponent();
+
+            string language = ConfigurationManager.AppSettings["language"];
+
+            switch (language)
+            {
+                case "en":
+                    languageComboBox.SelectedIndex = 0;
+                    break;
+
+                case "fr-CA":
+                    languageComboBox.SelectedIndex = 1;
+                    break;
+
+                case "es":
+                    languageComboBox.SelectedIndex = 2;
+                    break;
+            }
+
             ResizeControls();
         }
         private void ClearPanels()
@@ -146,12 +164,34 @@ namespace VarCoreStudio
 
         private void languageComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
+            string currentLanguage = ConfigurationManager.AppSettings["language"];
             var changeLanguage = new ChangeLanguage();
-            switch(languageComboBox.SelectedIndex)
+
+            switch (languageComboBox.SelectedIndex)
             {
-                case 0: changeLanguage.UpdateConfig("language", "en"); Application.Restart(); break;
-                case 1: changeLanguage.UpdateConfig("language", "fr-CA"); Application.Restart(); break;
-                case 2: changeLanguage.UpdateConfig("language", "es"); Application.Restart(); break;
+                case 0:
+                    if (currentLanguage != "en")
+                    {
+                        changeLanguage.UpdateConfig("language", "en");
+                        Application.Restart();
+                    }
+                    break;
+
+                case 1:
+                    if (currentLanguage != "fr-CA")
+                    {
+                        changeLanguage.UpdateConfig("language", "fr-CA");
+                        Application.Restart();
+                    }
+                    break;
+
+                case 2:
+                    if (currentLanguage != "es")
+                    {
+                        changeLanguage.UpdateConfig("language", "es");
+                        Application.Restart();
+                    }
+                    break;
             }
         }
     }
